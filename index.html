@@ -191,38 +191,48 @@
         </header>
 
         <div class="about">
-          <div class="about-text reveal">
-            <p class="about-big">
-              Cześć, tu <span class="red">Smileyy</span>. Piszę programy, które przydają się na co dzień –
-              od paska szybkich akcji po smoczka na pulpicie.
-            </p>
-            <p>
-              Najczęściej piszę w <strong>Pythonie</strong>, a aplikacje typowo na Maca w <strong>Swifcie</strong>.
-              Lubię, gdy program działa tak samo na macOS i Windows, dlatego większość projektów ma osobną obsługę
-              każdego systemu: skrótów, schowka i ikon w zasobniku.
-            </p>
-            <p>
-              Cały kod jest otwarty. Każda nowa wersja buduje się sama – wystarczy tag w gicie.
-            </p>
-            <ul class="chips" aria-label="Technologie">
-              <li>Python</li><li>Swift</li><li>SwiftUI</li><li>PySide6 / Qt</li><li>Tkinter</li>
-              <li>REST API</li><li>SQLite</li><li>Git</li><li>GitHub Actions</li><li>PyInstaller</li>
-            </ul>
-          </div>
+          <p class="manifesto reveal">
+            Jeśli coś na komputerze <span class="red">mnie irytuje</span>, piszę na to program.
+          </p>
+          <p class="about-intro reveal">
+            Tak powstał menedżer schowka, tłumacz pod skrótem, sprzątacz folderu Pobrane
+            i powiadomienia o zastępstwach. A smoczek na pulpicie? Bo czemu nie.
+          </p>
 
-          <div class="pipeline reveal" aria-label="Jak powstaje każda wersja">
-            <p class="mono pipeline-title">// jak powstaje każda wersja</p>
-            <ol>
-              <li><span class="mono">01</span><b>git tag v1.0.0</b><small>nowa wersja w repozytorium</small></li>
-              <li><span class="mono">02</span><b>GitHub Actions</b><small>3 maszyny budują jednocześnie</small></li>
-              <li class="split">
-                <span class="mono">03</span>
-                <div><b>macOS · ARM</b><b>macOS · Intel</b><b>Windows</b></div>
-                <small>PyInstaller / Xcode + automatyczny test</small>
+          <div class="about-cols">
+            <ol class="principles reveal" aria-label="Zasady">
+              <li>
+                <span class="mono">01</span>
+                <div>
+                  <h3>Jedna rzecz, a porządnie</h3>
+                  <p>Każda aplikacja ma jedno zadanie i nie próbuje robić wszystkiego naraz.</p>
+                </div>
               </li>
-              <li><span class="mono">04</span><b>Releases</b><small>pliki trafiają na GitHuba</small></li>
-              <li class="last"><span class="mono">05</span><b>Ta strona</b><small>od razu pokazuje nową wersję</small></li>
+              <li>
+                <span class="mono">02</span>
+                <div>
+                  <h3>Mac i Windows</h3>
+                  <p>Ten sam program na obu systemach – z osobną obsługą skrótów, schowka i ikon w zasobniku.</p>
+                </div>
+              </li>
+              <li>
+                <span class="mono">03</span>
+                <div>
+                  <h3>Kod na widoku</h3>
+                  <p>Wszystko leży na GitHubie. Zajrzyj do środka, zgłoś błąd albo zaproponuj zmianę.</p>
+                </div>
+              </li>
             </ol>
+
+            <aside class="stack reveal" aria-label="Na czym piszę">
+              <p class="mono stack-title">// na czym piszę</p>
+              <dl>
+                <div><dt>Języki</dt><dd><span>Python</span><span>Swift</span></dd></div>
+                <div><dt>Interfejs</dt><dd><span>PySide6 / Qt</span><span>SwiftUI</span><span>customtkinter</span></dd></div>
+                <div><dt>System</dt><dd><span>AppKit</span><span>WinAPI</span><span>Quartz</span><span>Carbon</span></dd></div>
+                <div><dt>Narzędzia</dt><dd><span>Git</span><span>GitHub Actions</span><span>PyInstaller</span><span>Xcode</span></dd></div>
+              </dl>
+            </aside>
           </div>
         </div>
       </div>
