@@ -81,7 +81,7 @@ const I18N_EN = {
   "faq.title": "FAQ",
   "faq.lead": "Common questions about downloads, safety and updates.",
   "faq.q1": "Is it really free?",
-  "faq.a1": "Yes. No ads, no “Pro” version, no subscriptions. All the code is public on GitHub.",
+  "faq.a1": "Yes. No ads, no “Pro” version, no subscriptions. All the code is on GitHub under the MIT license – you can use it and change it.",
   "faq.q2": "Why does my system warn me the first time?",
   "faq.a2": "The apps don't have a paid Apple or Microsoft signature, so your system doesn't “know” them. You only need to confirm once – the <a href=\"#instalacja\">Install</a> section walks you through it.",
   "faq.q3": "Which computers do they run on?",
