@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smileyy – aplikacje na macOS i Windows</title>
-  <meta name="description" content="Portfolio Smileyy: małe aplikacje na macOS i Windows do pobrania za darmo – UsefulBar, MacFriend, Schowek, Tłumacz, Zastępstwa i Sprzątacz. Cały kod open source na GitHubie.">
+  <meta name="description" content="Portfolio Smileyy: małe aplikacje na macOS i Windows do pobrania za darmo – UsefulBar, MacFriend, Schowek, Tłumacz, Zastępstwa i Sprzątacz. Kod na GitHubie.">
   <meta name="theme-color" content="#070708">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Smileyy – aplikacje na macOS i Windows">
-  <meta property="og:description" content="Małe aplikacje, które robią jedną rzecz dobrze. Pobierz za darmo, kod na GitHubie.">
+  <meta property="og:description" content="Małe aplikacje, które oszczędzają czas. Pobierz za darmo, kod na GitHubie.">
   <meta property="og:url" content="https://smileyypk.github.io/">
   <meta property="og:image" content="https://smileyypk.github.io/assets/img/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -18,49 +18,58 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <a class="skip" href="#projekty">Przejdź do projektów</a>
+  <a class="skip" href="#projekty" data-i18n="skip">Przejdź do projektów</a>
   <div class="noise" aria-hidden="true"></div>
 
   <!-- ============================== NAV ============================== -->
   <header class="nav" id="top">
-    <a class="brand" href="#top" aria-label="Smileyy – początek strony">
+    <a class="brand" href="#top" data-i18n-attr="aria-label:brand.aria" aria-label="Smileyy – początek strony">
       <img src="assets/img/logo.svg" alt="" width="32" height="32">
       <span>smileyy<span class="red">.</span></span>
     </a>
-    <nav class="nav-links" aria-label="Główna nawigacja">
-      <a href="#projekty"><span class="mono">01</span> Projekty</a>
-      <a href="#instalacja"><span class="mono">02</span> Instalacja</a>
-      <a href="#o-mnie"><span class="mono">03</span> O mnie</a>
-      <a href="#kontakt"><span class="mono">04</span> Kontakt</a>
+    <nav class="nav-links" data-i18n-attr="aria-label:nav.aria" aria-label="Główna nawigacja">
+      <a href="#projekty"><span class="mono">01</span> <span data-i18n="nav.projects">Projekty</span></a>
+      <a href="#demo"><span class="mono">02</span> <span data-i18n="nav.demo">Demo</span></a>
+      <a href="#instalacja"><span class="mono">03</span> <span data-i18n="nav.install">Instalacja</span></a>
+      <a href="#prywatnosc"><span class="mono">04</span> <span data-i18n="nav.privacy">Prywatność</span></a>
+      <a href="#o-mnie"><span class="mono">05</span> <span data-i18n="nav.about">O mnie</span></a>
+      <a href="#faq"><span class="mono">06</span> <span data-i18n="nav.faq">FAQ</span></a>
     </nav>
-    <a class="btn btn-small btn-ghost gh-link" href="https://github.com/SmileyyPK" target="_blank" rel="noopener">
-      <svg class="i" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span>
-    </a>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Język / Language">
+        <button type="button" data-lang="pl" aria-pressed="true" lang="pl" title="Polski">PL</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">EN</button>
+      </div>
+      <a class="btn btn-small btn-ghost gh-link" href="https://github.com/SmileyyPK" target="_blank" rel="noopener">
+        <svg class="i" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span>
+      </a>
+    </div>
   </header>
 
   <main>
     <!-- ============================== HERO ============================== -->
     <section class="hero" aria-labelledby="hero-title">
+      <div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-glow" aria-hidden="true"></div>
 
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow mono reveal"><span class="pulse"></span> Portfolio · aplikacje na macOS i Windows</p>
+          <p class="eyebrow mono reveal"><span class="pulse"></span> <span data-i18n="hero.eyebrow">Portfolio · aplikacje na macOS i Windows</span></p>
           <h1 id="hero-title" class="hero-title reveal">
             <span class="line">smileyy<span class="red">.</span></span>
           </h1>
-          <p class="hero-lead reveal">
+          <p class="hero-lead reveal" data-i18n="hero.lead">
             Piszę aplikacje na macOS i Windows, które <strong>oszczędzają czas</strong> na co dzień.
             Wszystkie za darmo i z otwartym kodem – wybierz, pobierz i gotowe.
           </p>
           <div class="hero-cta reveal">
-            <a class="btn btn-primary" href="#projekty" id="hero-download">
-              Pobierz aplikacje
+            <a class="btn btn-primary" href="#projekty">
+              <span data-i18n="hero.download">Pobierz aplikacje</span>
               <svg class="i" aria-hidden="true"><use href="#i-arrow-down"/></svg>
             </a>
-            <a class="btn btn-ghost" href="https://github.com/SmileyyPK" target="_blank" rel="noopener">
-              <svg class="i" aria-hidden="true"><use href="#i-github"/></svg> Kod na GitHubie
+            <a class="btn btn-ghost" href="#demo">
+              <svg class="i" aria-hidden="true"><use href="#i-search"/></svg> <span data-i18n="hero.demo">Wypróbuj UsefulBar</span>
             </a>
           </div>
         </div>
@@ -69,7 +78,7 @@
           <div class="orbit">
             <svg class="orbit-text" viewBox="0 0 200 200">
               <defs><path id="circle" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
-              <text><textPath href="#circle">APLIKACJE ✶ MACOS ✶ WINDOWS ✶ OPEN SOURCE ✶ </textPath></text>
+              <text textLength="500" lengthAdjust="spacing"><textPath href="#circle" data-i18n="hero.orbit">APLIKACJE ✶ MACOS ✶ WINDOWS ✶ OPEN SOURCE ✶</textPath></text>
             </svg>
             <img class="orbit-logo" src="assets/img/logo.svg" alt="">
           </div>
@@ -79,10 +88,10 @@
 
       <div class="wrap">
         <dl class="stats reveal">
-          <div><dt class="mono">Aplikacje</dt><dd id="stat-apps">06</dd></div>
-          <div><dt class="mono">Systemy</dt><dd>02</dd></div>
-          <div><dt class="mono">Języki</dt><dd>Py · Swift</dd></div>
-          <div><dt class="mono">Kod</dt><dd>100% open</dd></div>
+          <div><dt class="mono" data-i18n="stats.apps">Aplikacje</dt><dd id="stat-apps">06</dd></div>
+          <div><dt class="mono" data-i18n="stats.systems">Systemy</dt><dd>02</dd></div>
+          <div><dt class="mono" data-i18n="stats.langs">Języki</dt><dd>Py · Swift</dd></div>
+          <div><dt class="mono" data-i18n="stats.code">Kod</dt><dd>100% open</dd></div>
         </dl>
       </div>
     </section>
@@ -99,19 +108,19 @@
       </div>
     </div>
 
-    <!-- ============================== PROJEKTY ============================== -->
+    <!-- ============================== 01 PROJEKTY ============================== -->
     <section class="section" id="projekty" aria-labelledby="projekty-title">
       <div class="wrap">
         <header class="section-head">
           <span class="section-num mono">01</span>
           <div>
-            <h2 id="projekty-title">Projekty<span class="red">.</span></h2>
-            <p class="section-lead">Wszystkie za darmo. Wybierz system, a przyciski od razu pobiorą właściwy plik.</p>
+            <h2 id="projekty-title"><span data-i18n="projects.title">Projekty</span><span class="red">.</span></h2>
+            <p class="section-lead" data-i18n="projects.lead">Wszystkie za darmo. Wybierz system, a przyciski od razu pobiorą właściwy plik.</p>
           </div>
         </header>
 
         <div class="os-bar">
-          <div class="os-switch" role="radiogroup" aria-label="Twój system">
+          <div class="os-switch" role="radiogroup" data-i18n-attr="aria-label:os.aria" aria-label="Twój system">
             <button type="button" role="radio" data-os="mac-arm" aria-checked="false">
               <svg class="i" aria-hidden="true"><use href="#i-apple"/></svg> macOS <small>Apple Silicon</small>
             </button>
@@ -125,20 +134,92 @@
           <p class="os-detected mono" id="os-detected" aria-live="polite"></p>
         </div>
 
+        <div class="filter" role="group" data-i18n-attr="aria-label:filter.aria" aria-label="Pokaż aplikacje">
+          <span class="filter-label mono" data-i18n="filter.label">Pokaż:</span>
+          <button type="button" data-filter="all" aria-pressed="true"><span data-i18n="filter.all">Wszystkie</span> <small data-count="all"></small></button>
+          <button type="button" data-filter="mac" aria-pressed="false">macOS <small data-count="mac"></small></button>
+          <button type="button" data-filter="win" aria-pressed="false">Windows <small data-count="win"></small></button>
+        </div>
+
         <div class="projects" id="projects"></div>
       </div>
     </section>
 
-    <!-- ============================== INSTALACJA ============================== -->
-    <section class="section section-alt" id="instalacja" aria-labelledby="instalacja-title">
+    <!-- ============================== 02 DEMO ============================== -->
+    <section class="section section-alt demo-section" id="demo" aria-labelledby="demo-title">
       <div class="wrap">
         <header class="section-head">
           <span class="section-num mono">02</span>
           <div>
-            <h2 id="instalacja-title">Jak zainstalować<span class="red">.</span></h2>
-            <p class="section-lead">
+            <h2 id="demo-title"><span data-i18n="demo.title">Wypróbuj UsefulBar</span><span class="red">.</span></h2>
+            <p class="section-lead" data-i18n="demo.lead">
+              Pasek działa tutaj, w przeglądarce. Wpisz polecenie albo kliknij przykład – kursy walut i pogoda
+              są prawdziwe, prosto z NBP i Open-Meteo.
+            </p>
+          </div>
+        </header>
+
+        <div class="demo">
+          <div class="demo-copy">
+            <p class="demo-hotkey">
+              <span class="mono" data-i18n="demo.hotkeyLabel">W aplikacji otwierasz go skrótem</span>
+              <span class="combo" id="demo-combo"><kbd>⌥</kbd><span>+</span><kbd>Spacja</kbd></span>
+            </p>
+            <p class="demo-try mono" data-i18n="demo.try">Spróbuj:</p>
+            <div class="chips" id="demo-chips">
+              <button type="button" data-q="calc 15% z 240">calc 15% z 240</button>
+              <button type="button" data-q="kurs eur">kurs eur</button>
+              <button type="button" data-q="pogoda Kraków">pogoda Kraków</button>
+              <button type="button" data-q="5 km na mile">5 km na mile</button>
+              <button type="button" data-q="timer 10s herbata">timer 10s herbata</button>
+              <button type="button" data-q="haslo 20">haslo 20</button>
+              <button type="button" data-q="kostka 2d6">kostka 2d6</button>
+              <button type="button" data-q="ile do 24.12">ile do 24.12</button>
+              <button type="button" data-q="yt lofi">yt lofi</button>
+              <button type="button" data-q="?">?</button>
+            </div>
+            <p class="demo-note" data-i18n="demo.note">
+              W demo działa 10 z 14 wtyczek. Otwieranie aplikacji, historia schowka, notatki i polecenia
+              systemowe są tylko w wersji na komputer.
+            </p>
+            <a class="btn btn-primary" href="#p-usefulbar">
+              <svg class="i" aria-hidden="true"><use href="#i-download"/></svg> <span data-i18n="demo.download">Pobierz UsefulBar</span>
+            </a>
+          </div>
+
+          <div class="demo-stage">
+            <div class="ub" id="demo-bar">
+              <div class="ub-input">
+                <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+                <input id="demo-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+                  role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="demo-list"
+                  data-i18n-attr="aria-label:demo.inputAria" aria-label="Polecenie dla UsefulBar"
+                  placeholder="Wpisz polecenie, np. calc 15% z 240">
+                <kbd class="ub-esc">esc</kbd>
+              </div>
+              <ul class="ub-list" id="demo-list" role="listbox" data-i18n-attr="aria-label:demo.listAria" aria-label="Wyniki"></ul>
+              <div class="ub-timers" id="demo-timers" aria-live="polite"></div>
+              <div class="ub-foot mono">
+                <span data-i18n="demo.keys"><kbd>↑</kbd><kbd>↓</kbd> wybór · <kbd>↵</kbd> wykonaj · <kbd>Tab</kbd> uzupełnij</span>
+                <span class="ub-brand"><img src="assets/icons/usefulbar.svg" alt="" width="16" height="16"> UsefulBar · demo</span>
+              </div>
+              <div class="ub-toast" id="demo-toast" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 03 INSTALACJA ============================== -->
+    <section class="section" id="instalacja" aria-labelledby="instalacja-title">
+      <div class="wrap">
+        <header class="section-head">
+          <span class="section-num mono">03</span>
+          <div>
+            <h2 id="instalacja-title"><span data-i18n="install.title">Jak zainstalować</span><span class="red">.</span></h2>
+            <p class="section-lead" data-i18n="install.lead">
               Aplikacje nie są podpisane płatnym certyfikatem Apple ani Microsoft, dlatego przy pierwszym
-              uruchomieniu system dopyta, czy na pewno. To normalne w darmowych projektach open source.
+              uruchomieniu system dopyta, czy na pewno. To normalne w darmowych projektach z otwartym kodem.
             </p>
           </div>
         </header>
@@ -147,90 +228,127 @@
           <article class="install-card" data-for="mac">
             <h3><svg class="i" aria-hidden="true"><use href="#i-apple"/></svg> macOS</h3>
             <ol class="steps">
-              <li><b>Rozpakuj</b> pobrany plik <code>.zip</code> (zwykle dzieje się to samo) i przeciągnij aplikację do folderu <b>Aplikacje</b>.</li>
-              <li><b>Otwórz</b> ją dwuklikiem. macOS pokaże komunikat, że nie może sprawdzić aplikacji – kliknij <b>Gotowe</b>.</li>
-              <li>Wejdź w <b>Ustawienia systemowe → Prywatność i ochrona</b>, przewiń w dół i kliknij <b>Otwórz mimo to</b>.</li>
-              <li>Gotowe – kolejne uruchomienia działają już normalnie.</li>
+              <li data-i18n="install.mac1"><b>Rozpakuj</b> pobrany plik <code>.zip</code> (zwykle dzieje się to samo) i przeciągnij aplikację do folderu <b>Aplikacje</b>.</li>
+              <li data-i18n="install.mac2"><b>Otwórz</b> ją dwuklikiem. macOS pokaże komunikat, że nie może sprawdzić aplikacji – kliknij <b>Gotowe</b>.</li>
+              <li data-i18n="install.mac3">Wejdź w <b>Ustawienia systemowe → Prywatność i ochrona</b>, przewiń w dół i kliknij <b>Otwórz mimo to</b>.</li>
+              <li data-i18n="install.mac4">Gotowe – kolejne uruchomienia działają już normalnie.</li>
             </ol>
             <details class="tip">
-              <summary>Dla zaawansowanych: jedno polecenie w Terminalu</summary>
-              <pre><code>xattr -dr com.apple.quarantine /Applications/NazwaAplikacji.app</code></pre>
+              <summary data-i18n="install.macTip">Dla zaawansowanych: jedno polecenie w Terminalu</summary>
+              <pre><code data-i18n="install.macCmd">xattr -dr com.apple.quarantine /Applications/NazwaAplikacji.app</code></pre>
             </details>
           </article>
 
           <article class="install-card" data-for="win">
             <h3><svg class="i" aria-hidden="true"><use href="#i-windows"/></svg> Windows</h3>
             <ol class="steps">
-              <li><b>Pobierz</b> plik <code>.exe</code> – nie trzeba nic instalować, to cały program.</li>
-              <li>Uruchom go. Jeśli pojawi się niebieskie okno <b>„System Windows ochronił ten komputer”</b>, kliknij <b>Więcej informacji</b>.</li>
-              <li>Kliknij <b>Uruchom mimo to</b>.</li>
-              <li>Aplikacje działające w tle znajdziesz w <b>zasobniku</b> obok zegara.</li>
+              <li data-i18n="install.win1"><b>Pobierz</b> plik <code>.exe</code> – nie trzeba nic instalować, to cały program.</li>
+              <li data-i18n="install.win2">Uruchom go. Jeśli pojawi się niebieskie okno <b>„System Windows ochronił ten komputer”</b>, kliknij <b>Więcej informacji</b>.</li>
+              <li data-i18n="install.win3">Kliknij <b>Uruchom mimo to</b>.</li>
+              <li data-i18n="install.win4">Aplikacje działające w tle znajdziesz w <b>zasobniku</b> obok zegara.</li>
             </ol>
             <details class="tip">
-              <summary>Uruchamianie razem z Windows</summary>
-              <p>Wciśnij <kbd>Win</kbd> + <kbd>R</kbd>, wpisz <code>shell:startup</code> i wrzuć do otwartego folderu skrót do pliku <code>.exe</code>.</p>
+              <summary data-i18n="install.winTip">Uruchamianie razem z Windows</summary>
+              <p data-i18n="install.winTipText">Wciśnij <kbd>Win</kbd> + <kbd>R</kbd>, wpisz <code>shell:startup</code> i wrzuć do otwartego folderu skrót do pliku <code>.exe</code>.</p>
             </details>
           </article>
         </div>
 
         <p class="install-foot mono">
           <svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>
-          Każdy plik jest budowany automatycznie przez GitHub Actions z publicznego kodu – możesz sprawdzić, co jest w środku.
+          <span data-i18n="install.foot">Pliki powstają z publicznego kodu wersji oznaczonej na GitHubie – możesz sprawdzić, co jest w środku.</span>
         </p>
       </div>
     </section>
 
-    <!-- ============================== O MNIE ============================== -->
+    <!-- ============================== 04 PRYWATNOŚĆ ============================== -->
+    <section class="section section-alt" id="prywatnosc" aria-labelledby="prywatnosc-title">
+      <div class="wrap">
+        <header class="section-head">
+          <span class="section-num mono">04</span>
+          <div>
+            <h2 id="prywatnosc-title"><span data-i18n="privacy.title">Prywatność</span><span class="red">.</span></h2>
+            <p class="section-lead" data-i18n="privacy.lead">
+              Żadnych kont, reklam ani śledzenia. Poniżej widać każde połączenie z internetem – i po co jest.
+            </p>
+          </div>
+        </header>
+
+        <div class="privacy">
+          <div class="privacy-table" id="privacy" role="table" data-i18n-attr="aria-label:privacy.tableAria" aria-label="Z czym łączą się aplikacje"></div>
+
+          <ul class="privacy-tiles">
+            <li class="reveal">
+              <svg class="i" aria-hidden="true"><use href="#i-user-off"/></svg>
+              <h3 data-i18n="privacy.t1">Bez kont</h3>
+              <p data-i18n="privacy.t1p">Nic nie zakładasz i nigdzie się nie logujesz. Wyjątek: Zastępstwa logują się do Twojego Librusa.</p>
+            </li>
+            <li class="reveal" style="--delay:.08s">
+              <svg class="i" aria-hidden="true"><use href="#i-eye-off"/></svg>
+              <h3 data-i18n="privacy.t2">Bez śledzenia</h3>
+              <p data-i18n="privacy.t2p">Żadnej analityki ani raportów wysyłanych w tle – ani w aplikacjach, ani na tej stronie.</p>
+            </li>
+            <li class="reveal" style="--delay:.16s">
+              <svg class="i" aria-hidden="true"><use href="#i-code"/></svg>
+              <h3 data-i18n="privacy.t3">Kod na widoku</h3>
+              <p data-i18n="privacy.t3p">Każdą linijkę sprawdzisz na GitHubie. Pliki do pobrania powstają z tego samego kodu.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 05 O MNIE ============================== -->
     <section class="section" id="o-mnie" aria-labelledby="o-mnie-title">
       <div class="wrap">
         <header class="section-head">
-          <span class="section-num mono">03</span>
+          <span class="section-num mono">05</span>
           <div>
-            <h2 id="o-mnie-title">O mnie<span class="red">.</span></h2>
+            <h2 id="o-mnie-title"><span data-i18n="about.title">O mnie</span><span class="red">.</span></h2>
           </div>
         </header>
 
         <div class="about">
-          <p class="manifesto reveal">
+          <p class="manifesto reveal" data-i18n="about.manifesto">
             Programuję, bo <span class="red">lenistwo</span> to najlepsza motywacja.
           </p>
-          <p class="about-intro reveal">
+          <p class="about-intro reveal" data-i18n="about.intro">
             Wolę spędzić wieczór na pisaniu programu niż pięć minut na powtarzaniu tej samej
             czynności. Efekt? Sześć aplikacji, które robią nudne rzeczy za mnie – a teraz także za Ciebie.
           </p>
 
           <div class="about-cols">
-            <ol class="principles reveal" aria-label="Jak powstaje aplikacja">
+            <ol class="principles reveal" data-i18n-attr="aria-label:about.stepsAria" aria-label="Jak powstaje aplikacja">
               <li>
                 <span class="mono">01</span>
                 <div>
-                  <h3>Coś mnie irytuje.</h3>
-                  <p>Powtarzalne klikanie, bałagan w Pobranych, zerkanie co chwilę do Librusa.</p>
+                  <h3 data-i18n="about.s1">Coś mnie irytuje.</h3>
+                  <p data-i18n="about.s1p">Powtarzalne klikanie, bałagan w Pobranych, zerkanie co chwilę do Librusa.</p>
                 </div>
               </li>
               <li>
                 <span class="mono">02</span>
                 <div>
-                  <h3>Piszę na to program.</h3>
-                  <p>Wieczór z kodem zamiast kolejnych pięciu minut nudy.</p>
+                  <h3 data-i18n="about.s2">Piszę na to program.</h3>
+                  <p data-i18n="about.s2p">Wieczór z kodem zamiast kolejnych pięciu minut nudy.</p>
                 </div>
               </li>
               <li>
                 <span class="mono">03</span>
                 <div>
-                  <h3>Problem znika.</h3>
-                  <p>Dla mnie i dla każdego, kto pobierze aplikację z tej strony.</p>
+                  <h3 data-i18n="about.s3">Problem znika.</h3>
+                  <p data-i18n="about.s3p">Dla mnie i dla każdego, kto pobierze aplikację z tej strony.</p>
                 </div>
               </li>
             </ol>
 
-            <aside class="stack reveal" aria-label="Na czym piszę">
-              <p class="mono stack-title">// na czym piszę</p>
+            <aside class="stack reveal" data-i18n-attr="aria-label:about.stackAria" aria-label="Na czym piszę">
+              <p class="mono stack-title" data-i18n="about.stack">// na czym piszę</p>
               <dl>
-                <div><dt>Języki</dt><dd><span>Python</span><span>Swift</span></dd></div>
-                <div><dt>Interfejs</dt><dd><span>PySide6 / Qt</span><span>SwiftUI</span><span>customtkinter</span></dd></div>
-                <div><dt>System</dt><dd><span>AppKit</span><span>WinAPI</span><span>Quartz</span><span>Carbon</span></dd></div>
-                <div><dt>Narzędzia</dt><dd><span>Git</span><span>GitHub Actions</span><span>PyInstaller</span><span>Xcode</span></dd></div>
+                <div><dt data-i18n="about.dLangs">Języki</dt><dd><span>Python</span><span>Swift</span></dd></div>
+                <div><dt data-i18n="about.dUi">Interfejs</dt><dd><span>PySide6 / Qt</span><span>SwiftUI</span><span>customtkinter</span></dd></div>
+                <div><dt data-i18n="about.dSys">System</dt><dd><span>AppKit</span><span>WinAPI</span><span>Quartz</span><span>Carbon</span></dd></div>
+                <div><dt data-i18n="about.dTools">Narzędzia</dt><dd><span>Git</span><span>GitHub Actions</span><span>PyInstaller</span><span>Xcode</span></dd></div>
               </dl>
             </aside>
           </div>
@@ -238,14 +356,62 @@
       </div>
     </section>
 
-    <!-- ============================== KONTAKT ============================== -->
+    <!-- ============================== 06 FAQ ============================== -->
+    <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <header class="section-head">
+          <span class="section-num mono">06</span>
+          <div>
+            <h2 id="faq-title"><span data-i18n="faq.title">Pytania</span><span class="red">.</span></h2>
+            <p class="section-lead" data-i18n="faq.lead">Najczęstsze pytania o pobieranie, bezpieczeństwo i aktualizacje.</p>
+          </div>
+        </header>
+
+        <div class="faq">
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q1">Czy to naprawdę za darmo?</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq-a" data-i18n="faq.a1">Tak. Bez reklam, wersji „Pro” i subskrypcji. Cały kod jest publiczny na GitHubie.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q2">Dlaczego system ostrzega przy pierwszym uruchomieniu?</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq-a" data-i18n="faq.a2">Aplikacje nie mają płatnego podpisu Apple ani Microsoftu, więc system ich „nie zna”. Wystarczy raz potwierdzić uruchomienie – krok po kroku opisuje to sekcja <a href="#instalacja">Instalacja</a>.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q3">Na jakich komputerach działają?</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq-a" data-i18n="faq.a3">Na Macach z procesorem Apple (M1 i nowsze) oraz Intel, a także na Windows 10 i 11. MacFriend działa tylko na macOS 14 Sonoma lub nowszym. Strona sama wykrywa system i podaje właściwy plik.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q4">Jak zaktualizować aplikację?</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq-a" data-i18n="faq.a4">Pobierz ją jeszcze raz z tej strony i podmień starą wersję. Przycisk „Pobierz” zawsze daje najnowsze wydanie prosto z GitHuba.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q5">Antywirus czepia się UsefulBara albo Tłumacza. Czemu?</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq-a" data-i18n="faq.a5">Obie aplikacje nasłuchują skrótu klawiszowego w całym systemie – inaczej nie dałoby się ich wywołać z dowolnego programu. Część antywirusów podejrzliwie patrzy na takie niepodpisane programy. Kod jest publiczny, więc każdy może sprawdzić, co robią.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q6">Czy Zastępstwa to oficjalna aplikacja Librusa?</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq-a" data-i18n="faq.a6">Nie, Zastępstwa nie są powiązane z firmą Librus. Logują się Twoimi danymi tak jak przeglądarka, a hasło trzymają w systemowym pęku kluczy (Pęk kluczy na macOS, Menedżer poświadczeń na Windows).</div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q7">Mogę dopisać własną wtyczkę do UsefulBara?</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq-a" data-i18n="faq.a7">Tak. Wtyczka to jeden plik w Pythonie, który wrzucasz do folderu wtyczek. Gotowy przykład jest w repozytorium: <a href="https://github.com/SmileyyPK/UsefulBar/tree/main/examples" target="_blank" rel="noopener">examples/hello_plugin.py</a>.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span data-i18n="faq.q8">Coś nie działa albo mam pomysł. Gdzie pisać?</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq-a" data-i18n="faq.a8">W zakładce <b>Issues</b> repozytorium danej aplikacji na GitHubie. Link do kodu jest przy każdej karcie w sekcji <a href="#projekty">Projekty</a>.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 07 KONTAKT ============================== -->
     <section class="section contact" id="kontakt" aria-labelledby="kontakt-title">
       <div class="wrap">
         <header class="section-head">
-          <span class="section-num mono">04</span>
+          <span class="section-num mono">07</span>
           <div>
-            <h2 id="kontakt-title">Kontakt<span class="red">.</span></h2>
-            <p class="section-lead">Masz pomysł na aplikację albo coś nie działa? Napisz issue na GitHubie.</p>
+            <h2 id="kontakt-title"><span data-i18n="contact.title">Kontakt</span><span class="red">.</span></h2>
+            <p class="section-lead" data-i18n="contact.lead">Masz pomysł na aplikację albo coś nie działa? Napisz issue na GitHubie.</p>
           </div>
         </header>
         <a class="contact-big" href="https://github.com/SmileyyPK" target="_blank" rel="noopener">
@@ -260,8 +426,12 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <span class="mono">© <span id="year">2026</span> Smileyy</span>
-      <span class="mono">HTML · CSS · JS · hostowane na GitHub Pages</span>
-      <a class="mono" href="#top">Do góry ↑</a>
+      <span class="mono" data-i18n="footer.built">HTML · CSS · JS · hostowane na GitHub Pages</span>
+      <a class="mono" href="#top" data-i18n="footer.top">Do góry ↑</a>
+    </div>
+    <div class="wrap footer-legal mono" data-i18n="footer.legal">
+      Zastępstwa nie są powiązane z firmą Librus. Kursy walut w demo: NBP. Pogoda w demo:
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).
     </div>
   </footer>
 
@@ -274,6 +444,11 @@
     <symbol id="i-arrow-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m0 0-6-6m6 6 6-6"/></symbol>
     <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.6-3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-user-off" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5M3 3l18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 3l18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
     <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 3c.4 2.2 1.9 3.8 4 4.1v3.2a7.6 7.6 0 0 1-4-1.2v6.4a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.3a2.8 2.8 0 1 0 1.8 2.6V3h3.2Z"/></symbol>
     <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12c0 1.3.1 2.5.4 3.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.3.4-2.5.4-3.8s-.1-2.5-.4-3.8ZM10 15.2V8.8l5.2 3.2-5.2 3.2Z"/></symbol>
@@ -284,6 +459,8 @@
   </svg>
 
   <script src="assets/js/data.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/demo.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

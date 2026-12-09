@@ -1,5 +1,6 @@
 /* ==========================================================================
    Dane strony – tu dopisujesz nowe projekty i sociale.
+   Teksty po angielsku są w polu `en` każdego projektu.
    ========================================================================== */
 
 const GITHUB_USER = "SmileyyPK";
@@ -17,7 +18,9 @@ const SOCIALS = [
 /* Projekty.
    file      – początek nazwy pliku w Releases, np. "UsefulBar" -> UsefulBar-Windows.exe
    platforms – mac-arm (Apple Silicon), mac-intel, win
-   universal – true, gdy na Maca jest jeden plik dla obu procesorów (<file>-macOS.zip) */
+   universal – true, gdy na Maca jest jeden plik dla obu procesorów (<file>-macOS.zip)
+   demo      – true, gdy na stronie jest działające demo (przycisk „Wypróbuj”)
+   net       – z czym aplikacja łączy się przez internet (sekcja Prywatność); [] = offline */
 const PROJECTS = [
   {
     repo: "UsefulBar",
@@ -31,9 +34,26 @@ const PROJECTS = [
       "Własne wtyczki w Pythonie – wrzucasz plik i działa",
     ],
     tech: ["Python", "PySide6", "Qt"],
-    hotkey: { mac: "⌥ Spacja", win: "Alt + Spacja" },
+    hotkey: { mac: "⌥ Spacja", win: "Alt + Spacja", macEn: "⌥ Space", winEn: "Alt + Space" },
     platforms: ["mac-arm", "mac-intel", "win"],
     featured: true,
+    demo: true,
+    net: [
+      { service: "NBP", pl: "kursy walut po wpisaniu „kurs”", en: "exchange rates when you type “kurs”" },
+      { service: "Open-Meteo", pl: "pogoda po wpisaniu „pogoda”", en: "weather when you type “pogoda”" },
+    ],
+    privacy: {
+      pl: "Pozostałe 12 wtyczek działa bez internetu. Wyszukiwarki otwierają się w Twojej przeglądarce.",
+      en: "The other 12 plugins work offline. Web searches open in your own browser.",
+    },
+    en: {
+      tagline: "A quick-action bar like Spotlight or Raycast. One shortcut, then type a command.",
+      features: [
+        "<code>calc 15% z 240</code>, <code>kurs eur</code>, <code>pogoda</code>, <code>timer 10m</code>",
+        "14 plugins: notes, passwords, units, clipboard, random picks…",
+        "Your own plugins in Python – drop in a file and it works",
+      ],
+    },
   },
   {
     repo: "MacFriend",
@@ -50,6 +70,17 @@ const PROJECTS = [
     platforms: ["mac-arm", "mac-intel"],
     universal: true,
     note: "Wymaga macOS 14 Sonoma lub nowszego.",
+    net: [],
+    privacy: { pl: "Działa w pełni offline.", en: "Works fully offline." },
+    en: {
+      tagline: "Iskra, a pixel-art dragon, lives above your Dock and tells fun facts about the world.",
+      features: [
+        "Pixel art with frame-by-frame animations",
+        "About 90 fun facts (in Polish), no repeats",
+        "Look editor and outfits for every season",
+      ],
+      note: "Requires macOS 14 Sonoma or newer.",
+    },
   },
   {
     repo: "schowek",
@@ -65,6 +96,16 @@ const PROJECTS = [
     tech: ["Python", "customtkinter", "SQLite"],
     hotkey: { mac: "⌃⌘V", win: "Ctrl + Alt + V" },
     platforms: ["mac-arm", "mac-intel", "win"],
+    net: [],
+    privacy: { pl: "Działa offline. Historia zostaje na Twoim komputerze.", en: "Works offline. Your history stays on your computer." },
+    en: {
+      tagline: "A clipboard manager with history. Remembers the text and images you copy.",
+      features: [
+        "History of 100 items with live search",
+        "Pin favourites and filter",
+        "Ignores passwords from password managers",
+      ],
+    },
   },
   {
     repo: "tlumacz",
@@ -81,6 +122,23 @@ const PROJECTS = [
     hotkey: { mac: "⌃⌘T", win: "Ctrl + Alt + T" },
     platforms: ["mac-arm", "mac-intel", "win"],
     note: "Na macOS poprosi o zgodę w Dostępności, żeby skopiować zaznaczenie.",
+    net: [
+      { service: "MyMemory", pl: "tłumaczenie zaznaczonego tekstu", en: "translating the selected text" },
+      { service: "Wiktionary", pl: "definicje pojedynczych słów", en: "definitions of single words" },
+    ],
+    privacy: {
+      pl: "Wysyła tylko tekst, który sam zaznaczysz i przetłumaczysz skrótem.",
+      en: "Sends only the text you select and translate with the shortcut.",
+    },
+    en: {
+      tagline: "Select text in any app, press a shortcut and get a translation next to your cursor.",
+      features: [
+        "English ⇄ Polish, language detected automatically",
+        "Single-word definitions from Wiktionary",
+        "7 target languages, no accounts or API keys",
+      ],
+      note: "On macOS it asks for Accessibility permission to copy the selection.",
+    },
   },
   {
     repo: "zastepstwa",
@@ -95,6 +153,22 @@ const PROJECTS = [
     ],
     tech: ["Python", "BeautifulSoup", "customtkinter"],
     platforms: ["mac-arm", "mac-intel", "win"],
+    net: [
+      { service: "Librus", pl: "logowanie i plan lekcji", en: "signing in and the timetable" },
+      { service: "Discord", pl: "powiadomienia przez Twój webhook", en: "notifications via your webhook" },
+    ],
+    privacy: {
+      pl: "Hasło trzyma w pęku kluczy systemu. Nie jest aplikacją firmy Librus.",
+      en: "The password lives in the system keychain. Not an official Librus app.",
+    },
+    en: {
+      tagline: "Substitutions and cancelled lessons from Librus, straight to your Discord.",
+      features: [
+        "Checks the timetable every 15 min – 2 h",
+        "Colourful notifications via webhook",
+        "Password in the system keychain, not in a file",
+      ],
+    },
   },
   {
     repo: "sprzatacz",
@@ -111,6 +185,17 @@ const PROJECTS = [
     platforms: ["mac-arm", "mac-intel", "win"],
     note: "Działa w oknie terminala – po uruchomieniu prowadzi krok po kroku.",
     wide: true,
+    net: [],
+    privacy: { pl: "Działa w pełni offline.", en: "Works fully offline." },
+    en: {
+      tagline: "Tidies your Downloads folder: sorts files by type and removes old installers.",
+      features: [
+        "PDFs, images, archives and documents in separate folders",
+        "Preview first, then confirm – nothing disappears by accident",
+        "Background mode keeps things tidy as you go",
+      ],
+      note: "Runs in a terminal window and guides you step by step.",
+    },
   },
 ];
 
