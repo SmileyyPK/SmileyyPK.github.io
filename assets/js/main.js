@@ -111,7 +111,19 @@
       // Gdy znamy wydanie, a pliku dla tego systemu w nim nie ma – nie linkujemy do 404.
       const missing = (os) => Boolean(releases[p.repo]) && !findAsset(p, os);
 
-      if (supported && missing(currentOS)) {
+      // Mac z procesorem Apple: gdy brak wersji Apple Silicon, wersja Intel działa przez Rosettę.
+      const rosetta = supported && currentOS === "mac-arm" && !p.universal && missing("mac-arm")
+        && p.platforms.includes("mac-intel") && !missing("mac-intel");
+
+      if (rosetta) {
+        const intel = findAsset(p, "mac-intel");
+        btn.className = "btn-dl";
+        btn.removeAttribute("aria-disabled");
+        btn.href = downloadUrl(p, "mac-intel");
+        btn.innerHTML = `<svg class="i" aria-hidden="true"><use href="#i-download"/></svg>
+          <span>Pobierz<small>macOS Intel (Rosetta) · .zip · ${mb(intel.size)}</small></span>`;
+        btn.setAttribute("aria-label", `Pobierz ${p.name} – macOS Intel (działa przez Rosettę)`);
+      } else if (supported && missing(currentOS)) {
         btn.className = "btn-dl disabled";
         btn.removeAttribute("href");
         btn.innerHTML = `<span>W przygotowaniu<small>${esc(plat.label)} · ${esc(plat.sub)} – wkrótce</small></span>`;
@@ -136,7 +148,7 @@
       // pozostałe systemy
       const others = p.platforms.filter((o) => o !== currentOS && !(p.universal && o.startsWith("mac") && currentOS.startsWith("mac")));
       const uniqueOthers = (p.universal ? [...new Set(others.map((o) => (o.startsWith("mac") ? "mac-arm" : o)))] : others)
-        .filter((o) => !missing(o));
+        .filter((o) => !missing(o) && !(rosetta && o === "mac-intel"));
       $("[data-other]", card).innerHTML = uniqueOthers.length
         ? "Inne: " + uniqueOthers.map((o) => {
             const name = p.universal && o.startsWith("mac") ? "macOS" : PLATFORMS[o].short;
