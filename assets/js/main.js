@@ -1,0 +1,304 @@
+/* smileyy. – logika strony: projekty, wykrywanie systemu, dane z GitHub Releases. */
+(() => {
+  "use strict";
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const releases = {}; // repo -> dane najnowszego wydania z GitHub API
+  let currentOS = "mac-arm";
+
+  /* ------------------------------------------------------------ pomocnicze */
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const pad = (n) => String(n).padStart(2, "0");
+  const mb = (bytes) => (bytes / 1e6 >= 10 ? Math.round(bytes / 1e6) : (bytes / 1e6).toFixed(1)) + " MB";
+  const fmtDate = (iso) => new Date(iso).toLocaleDateString("pl-PL", { day: "numeric", month: "short", year: "numeric" });
+
+  function assetName(project, os) {
+    if (os.startsWith("mac") && project.universal) return `${project.file}-macOS.zip`;
+    return project.file + PLATFORMS[os].suffix;
+  }
+  function downloadUrl(project, os) {
+    return `https://github.com/${GITHUB_USER}/${project.repo}/releases/latest/download/${assetName(project, os)}`;
+  }
+  function findAsset(project, os) {
+    const rel = releases[project.repo];
+    return rel ? rel.assets.find((a) => a.name === assetName(project, os)) : null;
+  }
+
+  /* ------------------------------------------------------------ wykrywanie systemu */
+  function macArchFromGPU() {
+    try {
+      const gl = document.createElement("canvas").getContext("webgl");
+      const ext = gl && gl.getExtension("WEBGL_debug_renderer_info");
+      const gpu = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "";
+      if (/apple m\d|apple gpu/i.test(gpu)) return "mac-arm";
+      if (/intel|amd|radeon|nvidia/i.test(gpu)) return "mac-intel";
+    } catch (_) { /* brak WebGL */ }
+    return "mac-arm";
+  }
+
+  async function detectOS() {
+    const ua = navigator.userAgent;
+    const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+    const mobile = /iphone|ipad|ipod|android/i.test(ua) || (/mac/i.test(platform) && navigator.maxTouchPoints > 1);
+    if (mobile) return { os: "mac-arm", mobile: true };
+    if (/win/i.test(platform) || /windows/i.test(ua)) return { os: "win" };
+    if (/mac/i.test(platform) || /mac os/i.test(ua)) {
+      try {
+        if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+          const { architecture } = await navigator.userAgentData.getHighEntropyValues(["architecture"]);
+          if (architecture === "arm") return { os: "mac-arm" };
+          if (architecture === "x86") return { os: "mac-intel" };
+        }
+      } catch (_) { /* przeglądarka nie podaje architektury */ }
+      return { os: macArchFromGPU() };
+    }
+    return { os: "win", other: true };
+  }
+
+  /* ------------------------------------------------------------ karty projektów */
+  function renderProjects() {
+    const box = $("#projects");
+    box.innerHTML = PROJECTS.map((p, i) => {
+      const repoUrl = `https://github.com/${GITHUB_USER}/${p.repo}`;
+      const platformBadges = [
+        p.platforms.some((x) => x.startsWith("mac")) ? '<span class="badge">macOS</span>' : "",
+        p.platforms.includes("win") ? '<span class="badge">Windows</span>' : "",
+      ].join("");
+      return `
+      <article class="card reveal${p.featured ? " featured" : ""}${p.wide ? " wide" : ""}" data-repo="${esc(p.repo)}" style="--delay:${(i % 3) * 0.08}s">
+        <div class="card-top">
+          <img class="card-icon" src="${esc(p.icon)}" alt="" width="84" height="84" loading="lazy">
+          <span class="card-index">${pad(i + 1)} / ${pad(PROJECTS.length)}</span>
+        </div>
+        <h3>${esc(p.name)} ${p.featured ? '<span class="badge red">Nowość</span>' : ""}</h3>
+        <p class="tagline">${esc(p.tagline)}</p>
+        <ul class="features">${p.features.map((f) => `<li>${f}</li>`).join("")}</ul>
+        <ul class="tech" aria-label="Technologie">${p.tech.map((t) => `<li>${esc(t)}</li>`).join("")}${platformBadges ? "" : ""}</ul>
+        ${p.hotkey ? `<p class="hotkey">Skrót: <kbd data-hotkey-mac="${esc(p.hotkey.mac)}" data-hotkey-win="${esc(p.hotkey.win)}">${esc(p.hotkey.mac)}</kbd></p>` : ""}
+        <div class="card-bottom">
+          <p class="meta" data-meta></p>
+          <div class="actions">
+            <a class="btn-dl" data-dl href="#" rel="nofollow"></a>
+            <a class="btn-icon" href="${repoUrl}" target="_blank" rel="noopener" aria-label="Kod ${esc(p.name)} na GitHubie" title="Kod na GitHubie">
+              <svg class="i" aria-hidden="true"><use href="#i-github"/></svg>
+            </a>
+          </div>
+          <p class="other" data-other></p>
+          ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
+        </div>
+      </article>`;
+    }).join("") + `
+      <a class="card card-cta reveal" href="https://github.com/${GITHUB_USER}" target="_blank" rel="noopener" style="--delay:.16s">
+        <span class="card-index">${pad(PROJECTS.length + 1)} / ??</span>
+        <h3>Następny projekt<span>.</span></h3>
+        <p>Ta lista będzie rosła. Masz pomysł na przydatny program? Daj znać na GitHubie.</p>
+        <svg class="i cta-arrow" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+      </a>`;
+    updateCards();
+    observeReveal($$(".card.reveal", box));
+    bindSpotlight();
+  }
+
+  function updateCards() {
+    for (const p of PROJECTS) {
+      const card = $(`.card[data-repo="${CSS.escape(p.repo)}"]`);
+      if (!card) continue;
+      const btn = $("[data-dl]", card);
+      const supported = p.platforms.includes(currentOS);
+      const plat = PLATFORMS[currentOS];
+      const asset = findAsset(p, currentOS);
+      // Gdy znamy wydanie, a pliku dla tego systemu w nim nie ma – nie linkujemy do 404.
+      const missing = (os) => Boolean(releases[p.repo]) && !findAsset(p, os);
+
+      if (supported && missing(currentOS)) {
+        btn.className = "btn-dl disabled";
+        btn.removeAttribute("href");
+        btn.innerHTML = `<span>W przygotowaniu<small>${esc(plat.label)} · ${esc(plat.sub)} – wkrótce</small></span>`;
+        btn.setAttribute("aria-disabled", "true");
+      } else if (supported) {
+        btn.removeAttribute("aria-disabled");
+        const ext = assetName(p, currentOS).split(".").pop();
+        const size = asset ? " · " + mb(asset.size) : "";
+        const label = p.universal && currentOS.startsWith("mac") ? "macOS · uniwersalna" : `${plat.label} · ${plat.sub}`;
+        btn.className = "btn-dl";
+        btn.href = downloadUrl(p, currentOS);
+        btn.innerHTML = `<svg class="i" aria-hidden="true"><use href="#i-download"/></svg>
+          <span>Pobierz<small>${esc(label)} · .${ext}${size}</small></span>`;
+        btn.setAttribute("aria-label", `Pobierz ${p.name} – ${label}`);
+      } else {
+        btn.className = "btn-dl disabled";
+        btn.removeAttribute("href");
+        btn.innerHTML = `<span>Niedostępne na ${esc(plat.label)}<small>tylko ${p.platforms.some((x) => x.startsWith("mac")) ? "macOS" : "Windows"}</small></span>`;
+        btn.setAttribute("aria-disabled", "true");
+      }
+
+      // pozostałe systemy
+      const others = p.platforms.filter((o) => o !== currentOS && !(p.universal && o.startsWith("mac") && currentOS.startsWith("mac")));
+      const uniqueOthers = (p.universal ? [...new Set(others.map((o) => (o.startsWith("mac") ? "mac-arm" : o)))] : others)
+        .filter((o) => !missing(o));
+      $("[data-other]", card).innerHTML = uniqueOthers.length
+        ? "Inne: " + uniqueOthers.map((o) => {
+            const name = p.universal && o.startsWith("mac") ? "macOS" : PLATFORMS[o].short;
+            return `<a href="${downloadUrl(p, o)}" rel="nofollow">${esc(name)}</a>`;
+          }).join("")
+        : "";
+
+      // skrót klawiszowy dla wybranego systemu
+      const kbd = $("kbd[data-hotkey-mac]", card);
+      if (kbd) kbd.textContent = currentOS === "win" ? kbd.dataset.hotkeyWin : kbd.dataset.hotkeyMac;
+
+      // dane wydania
+      const rel = releases[p.repo];
+      const meta = $("[data-meta]", card);
+      if (rel) {
+        const total = rel.assets.reduce((s, a) => s + a.download_count, 0);
+        meta.innerHTML = `<span class="live">${esc(rel.tag_name)}</span><span>${fmtDate(rel.published_at)}</span>` +
+          (total >= 10 ? `<span>↓ ${total.toLocaleString("pl-PL")} pobrań</span>` : "");
+      }
+    }
+    $$(".install-card").forEach((c) => c.classList.toggle("current", currentOS.startsWith(c.dataset.for)));
+  }
+
+  function setOS(os, { detected = false, note = "" } = {}) {
+    currentOS = os;
+    $$(".os-switch button").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.os === os)));
+    if (detected) {
+      $("#os-detected").innerHTML = note || `Wykryto: <b>${esc(PLATFORMS[os].label)} · ${esc(PLATFORMS[os].sub)}</b>`;
+    } else {
+      $("#os-detected").textContent = "";
+    }
+    try { localStorage.setItem("os", os); } catch (_) { /* tryb prywatny */ }
+    updateCards();
+  }
+
+  /* ------------------------------------------------------------ GitHub Releases */
+  async function loadReleases() {
+    const CACHE_KEY = "releases-v1";
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+      if (cached && Date.now() - cached.t < 10 * 60 * 1000) {
+        Object.assign(releases, cached.data);
+        updateCards();
+        return;
+      }
+    } catch (_) { /* brak sessionStorage */ }
+
+    await Promise.all(PROJECTS.map(async (p) => {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${p.repo}/releases/latest`, {
+          headers: { Accept: "application/vnd.github+json" },
+        });
+        if (!res.ok) return;
+        const r = await res.json();
+        releases[p.repo] = {
+          tag_name: r.tag_name,
+          published_at: r.published_at,
+          assets: (r.assets || []).map((a) => ({ name: a.name, size: a.size, download_count: a.download_count })),
+        };
+      } catch (_) { /* offline albo limit API – przyciski i tak działają */ }
+    }));
+    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), data: releases })); } catch (_) { /* nic */ }
+    updateCards();
+  }
+
+  /* ------------------------------------------------------------ hero: ikony */
+  function renderIconStack() {
+    const spots = [
+      { x: "4%", y: "6%", r: "-10deg", s: "150px", d: "0s" },
+      { x: "40%", y: "0%", r: "8deg", s: "128px", d: "-1.2s" },
+      { x: "26%", y: "34%", r: "-4deg", s: "170px", d: "-2.4s" },
+      { x: "68%", y: "20%", r: "12deg", s: "132px", d: "-3.6s" },
+      { x: "0%", y: "62%", r: "6deg", s: "118px", d: "-4.8s" },
+      { x: "34%", y: "74%", r: "-8deg", s: "112px", d: "-6s" },
+    ];
+    $("#icon-stack").innerHTML = PROJECTS.slice(0, spots.length).map((p, i) => {
+      const s = spots[i];
+      return `<a href="#projekty" tabindex="-1"><img src="${esc(p.icon)}" alt="" style="--x:${s.x};--y:${s.y};--r:${s.r};--s:${s.s};--d:${s.d}"></a>`;
+    }).join("");
+  }
+
+  /* ------------------------------------------------------------ sociale */
+  function renderSocials() {
+    // GitHub jest już wyżej jako duży link – tu pokazujemy pozostałe sociale.
+    const list = SOCIALS.filter((s) => s.url && s.icon !== "github");
+    $("#socials").innerHTML = list.map((s) => `
+      <li><a href="${esc(s.url)}" target="_blank" rel="noopener me">
+        <svg class="i" aria-hidden="true"><use href="#i-${esc(s.icon || "arrow-up-right")}"/></svg>
+        ${esc(s.label)} <small>${esc(s.handle || "")}</small>
+      </a></li>`).join("");
+  }
+
+  /* ------------------------------------------------------------ efekty */
+  let revealObserver;
+  function observeReveal(els) {
+    if (!("IntersectionObserver" in window)) { els.forEach((e) => e.classList.add("in")); return; }
+    revealObserver = revealObserver || new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) { e.target.classList.add("in"); revealObserver.unobserve(e.target); }
+      }
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    els.forEach((e) => revealObserver.observe(e));
+  }
+
+  function bindSpotlight() {
+    $$(".card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--px", `${e.clientX - r.left}px`);
+        card.style.setProperty("--py", `${e.clientY - r.top}px`);
+      });
+    });
+  }
+
+  function bindHeroGlow() {
+    const hero = $(".hero");
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+      hero.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+    });
+  }
+
+  function bindNavHighlight() {
+    const links = $$(".nav-links a");
+    const sections = links.map((a) => $(a.getAttribute("href")));
+    if (!("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
+        }
+      }
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach((s) => s && io.observe(s));
+  }
+
+  /* ------------------------------------------------------------ start */
+  async function init() {
+    $("#year").textContent = new Date().getFullYear();
+    $("#stat-apps").textContent = pad(PROJECTS.length);
+    renderIconStack();
+    renderSocials();
+    renderProjects();
+    observeReveal($$(".reveal"));
+    bindHeroGlow();
+    bindNavHighlight();
+
+    $$(".os-switch button").forEach((b) => b.addEventListener("click", () => setOS(b.dataset.os)));
+
+    let saved = null;
+    try { saved = localStorage.getItem("os"); } catch (_) { /* nic */ }
+    const det = await detectOS();
+    if (det.mobile) {
+      setOS(saved || det.os, { detected: true, note: "To aplikacje na komputer – otwórz stronę na <b>Macu</b> albo <b>PC</b>, żeby je pobrać." });
+    } else if (saved && PLATFORMS[saved]) {
+      setOS(saved, { detected: saved === det.os });
+    } else {
+      setOS(det.os, { detected: !det.other });
+    }
+    loadReleases();
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
