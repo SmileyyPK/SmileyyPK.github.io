@@ -85,7 +85,7 @@ const I18N_EN = {
   "faq.q2": "Why does my system warn me the first time?",
   "faq.a2": "The apps don't have a paid Apple or Microsoft signature, so your system doesn't “know” them. You only need to confirm once – the <a href=\"#instalacja\">Install</a> section walks you through it.",
   "faq.q3": "Which computers do they run on?",
-  "faq.a3": "Macs with Apple chips (M1 and newer) and Intel, plus Windows 10 and 11. MacFriend needs macOS 14 Sonoma or newer. The site detects your system and offers the right file.",
+  "faq.a3": "Macs with Apple chips (M1 and newer) and Intel, plus Windows 10 and 11. MacFriend and FastQR need macOS 14 Sonoma or newer. The site detects your system and offers the right file.",
   "faq.q4": "How do I update an app?",
   "faq.a4": "Download it again from this site and replace the old version. The “Download” button always gives you the latest release straight from GitHub.",
   "faq.q5": "My antivirus flags UsefulBar or Tłumacz. Why?",
@@ -109,7 +109,7 @@ const I18N_EN = {
 const STR = {
   pl: {
     "doc.title": "Smileyy – aplikacje na macOS i Windows",
-    "doc.desc": "Portfolio Smileyy: małe aplikacje na macOS i Windows do pobrania za darmo – UsefulBar, MacFriend, Schowek, Tłumacz, Zastępstwa i Sprzątacz. Kod na GitHubie.",
+    "doc.desc": "Portfolio Smileyy: małe aplikacje na macOS i Windows do pobrania za darmo – UsefulBar, MacFriend, FastQR, Schowek, Tłumacz, Zastępstwa i Sprzątacz. Kod na GitHubie.",
     "brand.aria": "Smileyy – początek strony",
     "nav.aria": "Główna nawigacja",
     "os.aria": "Twój system",
@@ -154,7 +154,7 @@ const STR = {
   },
   en: {
     "doc.title": "Smileyy – apps for macOS and Windows",
-    "doc.desc": "Smileyy's portfolio: small macOS and Windows apps, free to download – UsefulBar, MacFriend, Schowek, Tłumacz, Zastępstwa and Sprzątacz. Code on GitHub.",
+    "doc.desc": "Smileyy's portfolio: small macOS and Windows apps, free to download – UsefulBar, MacFriend, FastQR, Schowek, Tłumacz, Zastępstwa and Sprzątacz. Code on GitHub.",
     "brand.aria": "Smileyy – back to top",
     "nav.aria": "Main navigation",
     "os.aria": "Your system",
