@@ -83,6 +83,37 @@ const PROJECTS = [
     },
   },
   {
+    repo: "FastQR",
+    name: "FastQR",
+    file: "FastQR",
+    icon: "assets/icons/fastqr.svg",
+    tagline: "Kody QR pod skrótem: link ze schowka od razu staje się kodem, a drugi skrót skanuje kod z ekranu.",
+    features: [
+      "<code>⌃⌥Q</code> tworzy kod ze schowka, <code>⌃⌥S</code> odczytuje kod z ekranu",
+      "Kopiowanie jako obrazek, zapis PNG, przeciąganie do innych aplikacji",
+      "Rozpoznaje linki, e-maile, telefony i sieci Wi-Fi",
+    ],
+    tech: ["Swift", "SwiftUI", "Vision"],
+    hotkey: { mac: "⌃⌥Q", win: "⌃⌥Q" },
+    platforms: ["mac-arm", "mac-intel"],
+    universal: true,
+    note: "Wymaga macOS 14 Sonoma lub nowszego. Do skanowania poprosi o zgodę na nagrywanie ekranu.",
+    net: [],
+    privacy: {
+      pl: "Działa w pełni offline. Zrzut ekranu do skanowania zostaje w pamięci i nigdzie nie jest zapisywany.",
+      en: "Works fully offline. The screen capture used for scanning stays in memory and is never saved.",
+    },
+    en: {
+      tagline: "QR codes on a shortcut: a copied link instantly becomes a code, and a second shortcut scans a code on your screen.",
+      features: [
+        "<code>⌃⌥Q</code> makes a code from the clipboard, <code>⌃⌥S</code> reads a code on screen",
+        "Copy as an image, save as PNG, drag into other apps",
+        "Recognises links, e-mails, phone numbers and Wi-Fi networks",
+      ],
+      note: "Requires macOS 14 Sonoma or newer. Asks for Screen Recording permission to scan.",
+    },
+  },
+  {
     repo: "schowek",
     name: "Schowek",
     file: "Schowek",
@@ -184,7 +215,6 @@ const PROJECTS = [
     tech: ["Python", "customtkinter", "watchdog"],
     platforms: ["mac-arm", "mac-intel", "win"],
     note: "Zwykłe okno: wybierasz folder, oglądasz podgląd i klikasz „Posprzątaj”. Dla zaawansowanych jest też wersja do terminala.",
-    wide: true,
     net: [],
     privacy: { pl: "Działa w pełni offline.", en: "Works fully offline." },
     en: {
