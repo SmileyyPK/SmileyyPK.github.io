@@ -1,7 +1,8 @@
 /* ==========================================================================
    Demo UsefulBara w przeglądarce.
    Uproszczone wersje prawdziwych wtyczek z aplikacji: kalkulator, jednostki,
-   kursy walut (NBP, na żywo), pogoda (Open-Meteo, na żywo), minutnik,
+   kursy walut (NBP, na żywo), pogoda (Open-Meteo, na żywo), tłumacz
+   (MyMemory, na żywo), strefy czasowe, minutnik,
    wyszukiwarki, generator haseł, losowanie, daty i pomoc.
    Wyrażenia są liczone własnym parserem – bez eval().
    ========================================================================== */
@@ -68,6 +69,12 @@
       helpSub: "np. {e}", desktop: "Wtyczka „{n}” działa tylko w aplikacji na komputer", desktopSub: "Enter – pobierz UsefulBar",
       desktopTag: " · tylko w aplikacji",
       search: "Szukaj w Google: {q}", oops: "Coś poszło nie tak – spróbuj jeszcze raz",
+      tzSame: "ta sama godzina co u Ciebie", tzOffset: "{o} względem Ciebie", tzYou: "u Ciebie",
+      tzNext: " (następnego dnia)", tzPrev: " (poprzedniego dnia)", tzConvSub: "{d} · Enter kopiuje godzinę",
+      tzCopy: "Enter kopiuje godzinę", tzUnknown: "Nie znam tego miejsca – spróbuj np. „czas tokio”",
+      tlSub: "{a} → {b} · Enter kopiuje tłumaczenie", tlGoogle: "Otwórz w Tłumaczu Google", tlGoogleSub: "Więcej wariantów i wymowa",
+      tlNet: "Brak połączenia z serwisem tłumaczeń – sprawdź internet", tlQuota: "Wyczerpano dzienny limit darmowych tłumaczeń – spróbuj jutro",
+      tlEmpty: "Serwis tłumaczeń nie zwrócił wyniku",
     },
     en: {
       placeholder: "Type a command, e.g. calc 15% of 240",
@@ -108,6 +115,12 @@
       helpSub: "e.g. {e}", desktop: "The “{n}” plugin only works in the desktop app", desktopSub: "Enter – download UsefulBar",
       desktopTag: " · desktop app only",
       search: "Search Google: {q}", oops: "Something went wrong – try again",
+      tzSame: "same time as yours", tzOffset: "{o} from your time", tzYou: "your time",
+      tzNext: " (next day)", tzPrev: " (previous day)", tzConvSub: "{d} · Enter copies the time",
+      tzCopy: "Enter copies the time", tzUnknown: "Unknown place – try e.g. “czas tokio”",
+      tlSub: "{a} → {b} · Enter copies the translation", tlGoogle: "Open in Google Translate", tlGoogleSub: "More variants and pronunciation",
+      tlNet: "Can't reach the translation service – check your connection", tlQuota: "The free daily translation limit is used up – try tomorrow",
+      tlEmpty: "The translation service returned nothing",
     },
   };
   const tr = (k, v = {}) => {
@@ -778,6 +791,224 @@
     ];
   }
 
+  /* ------------------------------------------------------------ strefy czasowe (offline, Intl) */
+  // [aliasy, nazwa PL, nazwa EN, strefa IANA] – ta sama lista co w aplikacji
+  const ZONES = [
+    [["pl", "polska", "polsce", "polski", "poland", "warszawa", "warszawie", "warsaw", "kraków", "krakow"], "Polska", "Poland", "Europe/Warsaw"],
+    [["tokio", "tokyo", "japonia", "japan", "jp"], "Tokio", "Tokyo", "Asia/Tokyo"],
+    [["nowy jork", "new york", "nyc", "ny", "nowym jorku"], "Nowy Jork", "New York", "America/New_York"],
+    [["los angeles", "la", "kalifornia", "california", "san francisco", "sf"], "Los Angeles", "Los Angeles", "America/Los_Angeles"],
+    [["chicago"], "Chicago", "Chicago", "America/Chicago"],
+    [["denver"], "Denver", "Denver", "America/Denver"],
+    [["toronto"], "Toronto", "Toronto", "America/Toronto"],
+    [["vancouver"], "Vancouver", "Vancouver", "America/Vancouver"],
+    [["meksyk", "mexico", "mexico city"], "Meksyk", "Mexico City", "America/Mexico_City"],
+    [["sao paulo", "são paulo", "brazylia", "brazil"], "São Paulo", "São Paulo", "America/Sao_Paulo"],
+    [["buenos aires", "argentyna", "argentina"], "Buenos Aires", "Buenos Aires", "America/Argentina/Buenos_Aires"],
+    [["londyn", "london", "uk", "anglia", "england", "wielka brytania"], "Londyn", "London", "Europe/London"],
+    [["dublin", "irlandia", "ireland"], "Dublin", "Dublin", "Europe/Dublin"],
+    [["lizbona", "lisbon", "portugalia", "portugal"], "Lizbona", "Lisbon", "Europe/Lisbon"],
+    [["paryż", "paryz", "paris", "francja", "france"], "Paryż", "Paris", "Europe/Paris"],
+    [["berlin", "niemcy", "germany", "de"], "Berlin", "Berlin", "Europe/Berlin"],
+    [["madryt", "madrid", "hiszpania", "spain"], "Madryt", "Madrid", "Europe/Madrid"],
+    [["rzym", "rome", "włochy", "wlochy", "italy"], "Rzym", "Rome", "Europe/Rome"],
+    [["amsterdam", "holandia", "netherlands"], "Amsterdam", "Amsterdam", "Europe/Amsterdam"],
+    [["praga", "prague", "czechy", "czechia"], "Praga", "Prague", "Europe/Prague"],
+    [["wiedeń", "wieden", "vienna", "austria"], "Wiedeń", "Vienna", "Europe/Vienna"],
+    [["sztokholm", "stockholm", "szwecja", "sweden"], "Sztokholm", "Stockholm", "Europe/Stockholm"],
+    [["oslo", "norwegia", "norway"], "Oslo", "Oslo", "Europe/Oslo"],
+    [["helsinki", "finlandia", "finland"], "Helsinki", "Helsinki", "Europe/Helsinki"],
+    [["ateny", "athens", "grecja", "greece"], "Ateny", "Athens", "Europe/Athens"],
+    [["kijów", "kijow", "kyiv", "kiev", "ukraina", "ukraine"], "Kijów", "Kyiv", "Europe/Kyiv"],
+    [["wilno", "vilnius", "litwa", "lithuania"], "Wilno", "Vilnius", "Europe/Vilnius"],
+    [["stambuł", "stambul", "istanbul", "turcja", "turkey"], "Stambuł", "Istanbul", "Europe/Istanbul"],
+    [["moskwa", "moscow", "rosja", "russia"], "Moskwa", "Moscow", "Europe/Moscow"],
+    [["dubaj", "dubai", "zea", "uae"], "Dubaj", "Dubai", "Asia/Dubai"],
+    [["kair", "cairo", "egipt", "egypt"], "Kair", "Cairo", "Africa/Cairo"],
+    [["johannesburg", "rpa"], "Johannesburg", "Johannesburg", "Africa/Johannesburg"],
+    [["delhi", "new delhi", "indie", "india", "mumbaj", "mumbai"], "Delhi", "Delhi", "Asia/Kolkata"],
+    [["bangkok", "tajlandia", "thailand"], "Bangkok", "Bangkok", "Asia/Bangkok"],
+    [["singapur", "singapore"], "Singapur", "Singapore", "Asia/Singapore"],
+    [["hongkong", "hong kong"], "Hongkong", "Hong Kong", "Asia/Hong_Kong"],
+    [["pekin", "beijing", "szanghaj", "shanghai", "chiny", "china"], "Pekin", "Beijing", "Asia/Shanghai"],
+    [["seul", "seoul", "korea"], "Seul", "Seoul", "Asia/Seoul"],
+    [["sydney", "australia"], "Sydney", "Sydney", "Australia/Sydney"],
+    [["melbourne"], "Melbourne", "Melbourne", "Australia/Melbourne"],
+    [["auckland", "nowa zelandia", "new zealand"], "Auckland", "Auckland", "Pacific/Auckland"],
+    [["honolulu", "hawaje", "hawaii"], "Honolulu", "Honolulu", "Pacific/Honolulu"],
+    [["utc", "gmt"], "UTC", "UTC", "UTC"],
+  ];
+  const ZONE_BY_ALIAS = new Map(ZONES.flatMap((z) => z[0].map((a) => [a, z])));
+  const OVERVIEW = ["Europe/Warsaw", "Europe/London", "America/New_York", "America/Los_Angeles", "Asia/Tokyo", "Australia/Sydney"];
+  const LOCAL_TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (_) { return "UTC"; } })();
+  const zoneName = (z) => (lang === "en" ? z[2] : z[1]);
+
+  function findZone(text) {
+    const key = text.toLowerCase().split(/\s+/).filter(Boolean).join(" ");
+    if (ZONE_BY_ALIAS.has(key)) return ZONE_BY_ALIAS.get(key);
+    if (text.includes("/")) { // pełna nazwa strefy, np. America/Phoenix
+      try {
+        const iana = new Intl.DateTimeFormat("en", { timeZone: text.trim() }).resolvedOptions().timeZone;
+        const name = iana.split("/").pop().replace(/_/g, " ");
+        return [[], name, name, iana];
+      } catch (_) { return null; }
+    }
+    return null;
+  }
+
+  // Ścienny czas w strefie dla chwili `ms`: { y, mo, d, h, mi, wd }
+  function wallTime(ms, iana) {
+    const parts = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: iana, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", weekday: "short" })
+      .formatToParts(new Date(ms)).forEach((p) => { parts[p.type] = p.value; });
+    return { y: +parts.year, mo: +parts.month, d: +parts.day, h: +parts.hour % 24, mi: +parts.minute,
+      wd: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday) };
+  }
+  const zoneOffsetMin = (ms, iana) => {
+    const w = wallTime(ms, iana);
+    return Math.round((Date.UTC(w.y, w.mo - 1, w.d, w.h, w.mi) - Math.floor(ms / 60000) * 60000) / 60000);
+  };
+  // Chwila (ms UTC), gdy w strefie `iana` jest dana data i godzina
+  function zonedToUtc(y, mo, d, h, mi, iana) {
+    const guess = Date.UTC(y, mo - 1, d, h, mi);
+    let utc = guess - zoneOffsetMin(guess, iana) * 60000;
+    utc = guess - zoneOffsetMin(utc, iana) * 60000;
+    return utc;
+  }
+  const hhmm = (w) => `${String(w.h).padStart(2, "0")}:${String(w.mi).padStart(2, "0")}`;
+  const longDay = (wd) => (lang === "en" ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+    : ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota"])[wd];
+
+  function offsetText(min) {
+    if (min === 0) return tr("tzSame");
+    const h = Math.abs(min) / 60;
+    const num = Number.isInteger(h) ? String(h) : String(h).replace(".", lang === "en" ? "." : ",");
+    return tr("tzOffset", { o: `${min > 0 ? "+" : "−"}${num} h` });
+  }
+
+  function parseConversion(text) {
+    const m = text.match(/^\s*(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm)?\s+(.+?)\s*$/i);
+    if (!m) return null;
+    let h = +m[1];
+    const mi = +(m[2] || 0);
+    if (m[3]) {
+      if (h < 1 || h > 12) return null;
+      h = (h % 12) + (m[3].toLowerCase() === "pm" ? 12 : 0);
+    }
+    if (h > 23 || mi > 59) return null;
+    const parts = m[4].split(/\s+(?:na|w|do|to|in)\s+|\s*->\s*/i);
+    const src = findZone(parts[0]);
+    if (!src) return null;
+    let dst = null;
+    if (parts.length > 1) { dst = findZone(parts.slice(1).join(" ")); if (!dst) return null; }
+    return { h, mi, src, dst };
+  }
+
+  function conversionRow(c, score) {
+    const now = Date.now();
+    const today = wallTime(now, c.src[3]);
+    const at = zonedToUtc(today.y, today.mo, today.d, c.h, c.mi, c.src[3]);
+    const from = wallTime(at, c.src[3]);
+    const dstIana = c.dst ? c.dst[3] : LOCAL_TZ;
+    const to = wallTime(at, dstIana);
+    const shift = Math.round((Date.UTC(to.y, to.mo - 1, to.d) - Date.UTC(from.y, from.mo - 1, from.d)) / 86400000);
+    return {
+      icon: "🕒", score, copy: hhmm(to),
+      title: `${hhmm(from)} ${zoneName(c.src)} = ${hhmm(to)} ${c.dst ? zoneName(c.dst) : tr("tzYou")}`
+        + (shift === 1 ? tr("tzNext") : shift === -1 ? tr("tzPrev") : ""),
+      sub: tr("tzConvSub", { d: longDay(to.wd) }),
+    };
+  }
+
+  function cityRow(z, score) {
+    const now = Date.now();
+    const w = wallTime(now, z[3]);
+    return {
+      icon: "🕒", score, copy: hhmm(w),
+      title: `${zoneName(z)}: ${hhmm(w)} (${longDay(w.wd)})`,
+      sub: `${offsetText(zoneOffsetMin(now, z[3]) - zoneOffsetMin(now, LOCAL_TZ))} · ${z[3]} · ${tr("tzCopy")}`,
+    };
+  }
+
+  function timeResults(args) {
+    try {
+      if (!args) return OVERVIEW.map((iana, i) => cityRow(ZONES.find((z) => z[3] === iana), 10 - i));
+      const c = parseConversion(args);
+      if (c) return [conversionRow(c, 10)];
+      const z = findZone(args);
+      if (z) return [cityRow(z, 10)];
+    } catch (_) { return [errRow(tr("oops"))]; }
+    return [errRow(tr("tzUnknown"))];
+  }
+
+  /* ------------------------------------------------------------ tłumacz (MyMemory, na żywo) */
+  const TL_LANGS = {
+    pl: ["polski", "Polish"], en: ["angielski", "English"], de: ["niemiecki", "German"], es: ["hiszpański", "Spanish"],
+    fr: ["francuski", "French"], it: ["włoski", "Italian"], uk: ["ukraiński", "Ukrainian"], cs: ["czeski", "Czech"],
+    pt: ["portugalski", "Portuguese"], nl: ["niderlandzki", "Dutch"], sv: ["szwedzki", "Swedish"], ru: ["rosyjski", "Russian"],
+    ja: ["japoński", "Japanese"], zh: ["chiński", "Chinese"], ko: ["koreański", "Korean"], tr: ["turecki", "Turkish"],
+  };
+  const tlName = (code) => (TL_LANGS[code] ? TL_LANGS[code][lang === "en" ? 1 : 0] : code);
+  const tlCache = new Map();
+
+  class TlError extends Error {}
+  class SameLang extends TlError {}
+
+  async function mymemory(text, pair) {
+    const key = `${pair}|${text}`;
+    if (tlCache.has(key)) return tlCache.get(key);
+    let data;
+    try {
+      data = await getJSON(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(pair)}`);
+    } catch (_) { throw new TlError(tr("tlNet")); }
+    if (data.quotaFinished) throw new TlError(tr("tlQuota"));
+    const details = String(data.responseDetails || "");
+    if (details.toUpperCase().includes("DISTINCT LANGUAGES")) throw new SameLang(details);
+    if (Number(data.responseStatus) !== 200) throw new TlError(details || tr("tlNet"));
+    tlCache.set(key, data.responseData);
+    return data.responseData;
+  }
+
+  const tidy = (s) => String(s || "").replace(/ ([!?.,:;])/g, "$1").trim();
+
+  async function translateResults(args) {
+    let target = "pl";
+    let forced = false;
+    let text = args.trim();
+    const m = text.match(/^([a-z]{2})\s*:\s*([\s\S]+)$/i);
+    if (m && TL_LANGS[m[1].toLowerCase()]) { target = m[1].toLowerCase(); forced = true; text = m[2].trim(); }
+    text = text.split(/\s+/).join(" ").slice(0, 500);
+    if (!text) return usage("tl");
+    try {
+      let data = null;
+      let source;
+      try {
+        data = await mymemory(text, `autodetect|${target}`);
+        source = String(data.detectedLanguage || "").split("-")[0].toLowerCase() || "?";
+      } catch (e) {
+        if (!(e instanceof SameLang)) throw e;
+        source = target;
+      }
+      let out;
+      if (source === target && !forced) {
+        target = "en";
+        out = tidy((await mymemory(text, `${source}|${target}`)).translatedText);
+      } else if (source === target) {
+        out = text;
+      } else {
+        out = tidy(data.translatedText);
+      }
+      if (!out) return [errRow(tr("tlEmpty"))];
+      return [
+        { icon: "🌍", title: out, sub: tr("tlSub", { a: tlName(source), b: tlName(target) }), copy: out, score: 10 },
+        { icon: "🔗", title: tr("tlGoogle"), sub: tr("tlGoogleSub"), score: -1,
+          open: `https://translate.google.com/?sl=auto&tl=${target}&text=${encodeURIComponent(text)}` },
+      ];
+    } catch (e) {
+      return [errRow(e instanceof TlError && !(e instanceof SameLang) ? e.message : tr("tlNet"))];
+    }
+  }
+
   /* ------------------------------------------------------------ lista wtyczek (jak w aplikacji) */
   const P = (id, icon, pl, en, keywords, examples, extra = {}) => ({ id, icon, name: { pl: pl[0], en: en[0] }, desc: { pl: pl[1], en: en[1] }, keywords, examples, ...extra });
   const PLUGINS = [
@@ -785,6 +1016,8 @@
     P("units", "📏", ["Jednostki", "długość, masa, temperatura, dane, czas…"], ["Units", "length, mass, temperature, data, time…"], ["jedn", "unit", "przelicz"], ["przelicz 5 km na mile", "przelicz 100 f na c", "przelicz 3 szklanki na ml"]),
     P("fx", "💱", ["Kursy walut", "aktualne kursy średnie NBP"], ["Exchange rates", "live NBP average rates"], ["kurs", "waluta", "fx"], ["kurs eur", "kurs 100 usd", "kurs 50 eur na gbp"], { net: true }),
     P("weather", "🌤️", ["Pogoda", "aktualna pogoda i prognoza"], ["Weather", "current weather and forecast"], ["pogoda", "weather", "prognoza"], ["pogoda", "pogoda Kraków", "pogoda Gdańsk"], { net: true }),
+    P("tl", "🌍", ["Tłumacz", "tłumaczenie tekstu (MyMemory), obcy → PL, PL → EN"], ["Translator", "translate text (MyMemory), foreign → PL, PL → EN"], ["tl", "tł"], ["tl hello", "tl dzień dobry", "tl de: good morning"], { net: true }),
+    P("time", "🕒", ["Strefy czasowe", "godzina na świecie i przeliczanie stref"], ["Time zones", "world clock and time zone conversion"], ["czas", "strefa", "godzina", "time"], ["czas tokio", "15:00 nowy jork na pl", "czas 9:30 pl na tokio", "czas"]),
     P("timer", "⏱️", ["Minutnik", "minutniki, przypomnienia, pomodoro"], ["Timer", "timers, reminders, pomodoro"], ["timer", "minutnik", "przypomnij", "pomodoro"], ["timer 10m", "timer 1h 30m pranie", "timer 15:45 wyjście", "pomodoro"]),
     P("search", "🔎", ["Wyszukiwarki", "YouTube, Google, Wikipedia, mapy, tłumacz…"], ["Web search", "YouTube, Google, Wikipedia, maps, translate…"], Object.keys(ENGINES), ["yt lofi", "wiki Maria Skłodowska-Curie", "mapa Kraków", "tlumacz good morning"]),
     P("password", "🔑", ["Generator haseł", "bezpieczne hasła i hasła-zdania"], ["Password generator", "strong passwords and passphrases"], ["haslo", "hasło", "password", "pass"], ["haslo", "haslo 24", "haslo 4 slowa"]),
@@ -841,8 +1074,8 @@
     const q = parseQuery(text);
     if (!q.raw) {
       return {
-        now: ["calc 15% z 240", "kurs eur", "pogoda Kraków", "5 km na mile", "timer 10s herbata", "haslo", "kostka 2d6", "?"]
-          .map((e) => ({ icon: (byKeyword(parseQuery(e).kw) || pluginById("units")).icon, title: e, sub: tr("try"), fill: e })),
+        now: ["calc 15% z 240", "kurs eur", "pogoda Kraków", "tl hello", "15:00 nowy jork na pl", "5 km na mile", "timer 10s herbata", "haslo", "kostka 2d6", "?"]
+          .map((e) => ({ icon: (byKeyword(parseQuery(e).kw) || pluginById(parseConversion(e) ? "time" : "units")).icon, title: e, sub: tr("try"), fill: e })),
         later: null,
       };
     }
@@ -857,6 +1090,8 @@
         case "units": return { now: q.args ? unitResults(q.args, 10, true) : usage("units"), later: null };
         case "fx": return { now: [], later: fxResults(q.args) };
         case "weather": return { now: [], later: weatherResults(q.args) };
+        case "tl": return { now: [], later: translateResults(q.args) };
+        case "time": return { now: timeResults(q.args), later: null };
         case "timer": return { now: timerResults(q.kw, q.args), later: null };
         case "search": return { now: q.args ? [searchRow(q.kw, q.args, 10)] : [{ icon: ENGINES[q.kw][2], title: tr("sEmpty", { n: ENGINES[q.kw][0] }) }], later: null };
         case "password": return { now: passwordResults(q.args), later: null };
@@ -870,6 +1105,8 @@
     const out = [];
     if (looksLikeMath(q.raw)) { try { out.push(...calcResults(q.raw, 20)); } catch (_) { /* to nie działanie */ } }
     out.push(...unitResults(q.raw, 25, false));
+    const conv = parseConversion(q.raw);
+    if (conv) { try { out.push(conversionRow(conv, 25)); } catch (_) { /* brak strefy w przeglądarce */ } }
     out.push(...completions(q.raw));
     out.push(searchRow("g", q.raw, -10));
     return { now: out, later: null };
