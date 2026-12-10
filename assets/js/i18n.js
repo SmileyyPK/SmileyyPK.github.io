@@ -109,7 +109,7 @@ const I18N_EN = {
 const STR = {
   pl: {
     "doc.title": "Smileyy – aplikacje na macOS i Windows",
-    "doc.desc": "Portfolio Smileyy: małe aplikacje na macOS i Windows do pobrania za darmo – Pejzaż, Kodopolis, UsefulBar, MacFriend, FastQR, Schowek, Tłumacz, Zastępstwa i Sprzątacz. Kod na GitHubie.",
+    "doc.desc": "Portfolio Smileyy: małe aplikacje na macOS i Windows do pobrania za darmo – See The Music, Kodopolis, UsefulBar, MacFriend, FastQR, Schowek, Tłumacz, Zastępstwa i Sprzątacz. Kod na GitHubie.",
     "brand.aria": "Smileyy – początek strony",
     "nav.aria": "Główna nawigacja",
     "os.aria": "Twój system",
@@ -154,7 +154,7 @@ const STR = {
   },
   en: {
     "doc.title": "Smileyy – apps for macOS and Windows",
-    "doc.desc": "Smileyy's portfolio: small macOS and Windows apps, free to download – Kodopolis, Pejzaż, Kodopolis, UsefulBar, MacFriend, FastQR, Schowek, Tłumacz, Zastępstwa and Sprzątacz. Code on GitHub.",
+    "doc.desc": "Smileyy's portfolio: small macOS and Windows apps, free to download – Kodopolis, See The Music, Kodopolis, UsefulBar, MacFriend, FastQR, Schowek, Tłumacz, Zastępstwa and Sprzątacz. Code on GitHub.",
     "brand.aria": "Smileyy – back to top",
     "nav.aria": "Main navigation",
     "os.aria": "Your system",

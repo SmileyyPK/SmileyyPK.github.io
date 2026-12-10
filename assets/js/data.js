@@ -23,10 +23,10 @@ const SOCIALS = [
    net       – z czym aplikacja łączy się przez internet (sekcja Prywatność); [] = offline */
 const PROJECTS = [
   {
-    repo: "Pejzaz",
-    name: "Pejzaż",
-    file: "Pejzaz",
-    icon: "assets/icons/pejzaz.svg",
+    repo: "SeeTheMusic",
+    name: "See The Music",
+    file: "SeeTheMusic",
+    icon: "assets/icons/seethemusic.svg",
     tagline: "Utwór muzyczny jako plakat do druku: tempo, tonacja i energia zamienione w krajobraz.",
     features: [
       "Góry z pasm częstotliwości, słońce w najgłośniejszym momencie",
