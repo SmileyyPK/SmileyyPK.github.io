@@ -150,7 +150,8 @@ const PROJECTS = [
     tagline: "Pasek szybkich akcji jak Spotlight albo Raycast. Jeden skrót i wpisujesz polecenie.",
     features: [
       "<code>calc 15% z 240</code>, <code>kurs eur</code>, <code>pogoda</code>, <code>timer 10m</code>",
-      "14 wtyczek: notatki, hasła, jednostki, schowek, losowanie…",
+      "Tłumacz w pasku (<code>tl hello</code>) i strefy czasowe (<code>czas tokio</code>, <code>15:00 nowy jork na pl</code>)",
+      "16 wtyczek: notatki, hasła, jednostki, schowek, losowanie…",
       "Własne wtyczki w Pythonie – wrzucasz plik i działa",
     ],
     tech: ["Python", "PySide6", "Qt"],
@@ -161,17 +162,19 @@ const PROJECTS = [
     net: [
       { service: "NBP", pl: "kursy walut po wpisaniu „kurs”", en: "exchange rates when you type “kurs”" },
       { service: "Open-Meteo", pl: "pogoda po wpisaniu „pogoda”", en: "weather when you type “pogoda”" },
+      { service: "MyMemory", pl: "tekst wpisany po „tl” do przetłumaczenia", en: "the text you type after “tl”, to translate it" },
       { service: "GitHub", pl: "tylko sprawdzenie, czy jest nowa wersja", en: "only to check for a new version" },
     ],
     privacy: {
-      pl: "Pozostałe 12 wtyczek działa bez internetu. Wyszukiwarki otwierają się w Twojej przeglądarce.",
-      en: "The other 12 plugins work without the internet. Web searches open in your own browser.",
+      pl: "Pozostałe 13 wtyczek działa bez internetu, także strefy czasowe. Wyszukiwarki otwierają się w Twojej przeglądarce.",
+      en: "The other 13 plugins work without the internet, time zones included. Web searches open in your own browser.",
     },
     en: {
       tagline: "A quick-action bar like Spotlight or Raycast. One shortcut, then type a command.",
       features: [
         "<code>calc 15% z 240</code>, <code>kurs eur</code>, <code>pogoda</code>, <code>timer 10m</code>",
-        "14 plugins: notes, passwords, units, clipboard, random picks…",
+        "Translator in the bar (<code>tl hello</code>) and time zones (<code>czas tokio</code>, <code>15:00 nowy jork na pl</code>)",
+        "16 plugins: notes, passwords, units, clipboard, random picks…",
         "Your own plugins in Python – drop in a file and it works",
       ],
     },
