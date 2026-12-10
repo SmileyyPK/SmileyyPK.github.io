@@ -27,17 +27,17 @@ const PROJECTS = [
     name: "Downloadly",
     file: "Downloadly",
     icon: "assets/icons/downloadly.svg",
-    tagline: "Filmy i muzyka z YouTube jako MP3, MP4, OGG albo WAV. Wklejasz link, wybierasz format i gotowe.",
+    tagline: "Filmy i muzyka z YouTube jako MP3, MP4, OGG albo WAV. Wklejasz link albo szukasz po nazwie, wybierasz format i gotowe.",
     features: [
-      "Podgląd filmu, wybór jakości (do 320 kb/s albo 1080p i wyżej)",
-      "Kolejka, całe playlisty, okładka i tagi w plikach",
-      "ffmpeg w środku – niczego nie trzeba doinstalowywać",
+      "Wyszukiwanie bez linku, podgląd filmu, wybór jakości (do 320 kb/s albo 1080p i wyżej)",
+      "Tylko fragment od–do, napisy .srt obok MP4, wyrównana głośność MP3",
+      "Kolejka, całe playlisty, okładka i tagi; ffmpeg w środku",
     ],
     tech: ["Python", "yt-dlp", "ffmpeg"],
     platforms: ["mac-arm", "mac-intel", "win"],
     featured: true,
     net: [
-      { service: "YouTube", pl: "informacje o filmie, miniatura i sam plik", en: "video details, thumbnail and the file itself" },
+      { service: "YouTube", pl: "wyszukiwanie, informacje o filmie, miniatura, napisy i sam plik", en: "search, video details, thumbnail, subtitles and the file itself" },
       { service: "GitHub", pl: "tylko sprawdzenie, czy jest nowa wersja", en: "only to check for a new version" },
     ],
     privacy: {
@@ -45,11 +45,11 @@ const PROJECTS = [
       en: "No sign-in, no analytics. Conversion happens on your computer.",
     },
     en: {
-      tagline: "Videos and music from YouTube as MP3, MP4, OGG or WAV. Paste a link, pick a format, done.",
+      tagline: "Videos and music from YouTube as MP3, MP4, OGG or WAV. Paste a link or search by name, pick a format, done.",
       features: [
-        "Video preview, choice of quality (up to 320 kb/s or 1080p and above)",
-        "Queue, whole playlists, cover art and tags in the files",
-        "ffmpeg built in – nothing else to install",
+        "Search without a link, video preview, choice of quality (up to 320 kb/s or 1080p and above)",
+        "Just a clip from–to, .srt subtitles next to MP4, normalized MP3 loudness",
+        "Queue, whole playlists, cover art and tags; ffmpeg built in",
       ],
     },
   },
