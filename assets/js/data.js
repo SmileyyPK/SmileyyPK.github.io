@@ -89,15 +89,15 @@ const PROJECTS = [
     icon: "assets/icons/fastqr.svg",
     tagline: "Kody QR pod skrótem: link ze schowka od razu staje się kodem, a drugi skrót skanuje kod z ekranu.",
     features: [
-      "<code>⌃⌥Q</code> tworzy kod ze schowka, <code>⌃⌥S</code> odczytuje kod z ekranu",
+      "Jeden skrót tworzy kod ze schowka, drugi odczytuje kod z ekranu",
       "Kopiowanie jako obrazek, zapis PNG, przeciąganie do innych aplikacji",
       "Rozpoznaje linki, e-maile, telefony i sieci Wi-Fi",
     ],
-    tech: ["Swift", "SwiftUI", "Vision"],
-    hotkey: { mac: "⌃⌥Q", win: "⌃⌥Q" },
-    platforms: ["mac-arm", "mac-intel"],
+    tech: ["Swift", "Python", "zxing-cpp"],
+    hotkey: { mac: "⌃⌥Q", win: "Ctrl + Alt + Q" },
+    platforms: ["mac-arm", "mac-intel", "win"],
     universal: true,
-    note: "Wymaga macOS 14 Sonoma lub nowszego. Do skanowania poprosi o zgodę na nagrywanie ekranu.",
+    note: "Na macOS wymaga wersji 14 Sonoma lub nowszej i do skanowania poprosi o zgodę na nagrywanie ekranu.",
     net: [],
     privacy: {
       pl: "Działa w pełni offline. Zrzut ekranu do skanowania zostaje w pamięci i nigdzie nie jest zapisywany.",
@@ -106,11 +106,11 @@ const PROJECTS = [
     en: {
       tagline: "QR codes on a shortcut: a copied link instantly becomes a code, and a second shortcut scans a code on your screen.",
       features: [
-        "<code>⌃⌥Q</code> makes a code from the clipboard, <code>⌃⌥S</code> reads a code on screen",
+        "One shortcut makes a code from the clipboard, another reads a code on screen",
         "Copy as an image, save as PNG, drag into other apps",
         "Recognises links, e-mails, phone numbers and Wi-Fi networks",
       ],
-      note: "Requires macOS 14 Sonoma or newer. Asks for Screen Recording permission to scan.",
+      note: "On macOS it needs version 14 Sonoma or newer and asks for Screen Recording permission to scan.",
     },
   },
   {
