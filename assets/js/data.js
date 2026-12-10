@@ -38,6 +38,7 @@ const PROJECTS = [
     featured: true,
     net: [
       { service: "YouTube", pl: "informacje o filmie, miniatura i sam plik", en: "video details, thumbnail and the file itself" },
+      { service: "GitHub", pl: "tylko sprawdzenie, czy jest nowa wersja", en: "only to check for a new version" },
     ],
     privacy: {
       pl: "Bez logowania i statystyk. Konwersja odbywa się na Twoim komputerze.",
@@ -65,8 +66,10 @@ const PROJECTS = [
     ],
     tech: ["Python", "numpy", "PySide6"],
     platforms: ["mac-arm", "mac-intel", "win"],
-    net: [],
-    privacy: { pl: "Działa offline. Utwór jest analizowany tylko na Twoim komputerze.", en: "Works offline. The song is analysed only on your computer." },
+    net: [
+      { service: "GitHub", pl: "tylko sprawdzenie, czy jest nowa wersja", en: "only to check for a new version" },
+    ],
+    privacy: { pl: "Działa bez internetu. Utwór jest analizowany tylko na Twoim komputerze.", en: "Works without the internet. The song is analysed only on your computer." },
     en: {
       tagline: "A song as a printable poster: tempo, key and energy turned into a landscape.",
       features: [
@@ -92,7 +95,7 @@ const PROJECTS = [
     wide: true,
     note: "Pobiera publiczne repozytoria z GitHuba i liczy wszystko na Twoim komputerze.",
     net: [
-      { service: "GitHub", pl: "lista publicznych repozytoriów i ich kod", en: "the list of public repositories and their code" },
+      { service: "GitHub", pl: "lista publicznych repozytoriów, ich kod i sprawdzenie, czy jest nowa wersja", en: "the list of public repositories, their code and a check for a new version" },
     ],
     privacy: {
       pl: "Czyta tylko publiczne dane. Opcjonalny token zostaje na Twoim komputerze.",
@@ -123,8 +126,10 @@ const PROJECTS = [
     platforms: ["mac-arm", "mac-intel", "win"],
     universal: true,
     note: "Na macOS wymaga wersji 14 Sonoma lub nowszej.",
-    net: [],
-    privacy: { pl: "Działa w pełni offline.", en: "Works fully offline." },
+    net: [
+      { service: "GitHub", pl: "tylko sprawdzenie, czy jest nowa wersja", en: "only to check for a new version" },
+    ],
+    privacy: { pl: "Działa bez internetu. Twoje dane zostają na komputerze.", en: "Works without the internet. Your data stays on your computer." },
     en: {
       tagline: "Iskra, a pixel-art dragon, lives above your Dock or taskbar and tells fun facts about the world.",
       features: [
@@ -154,10 +159,11 @@ const PROJECTS = [
     net: [
       { service: "NBP", pl: "kursy walut po wpisaniu „kurs”", en: "exchange rates when you type “kurs”" },
       { service: "Open-Meteo", pl: "pogoda po wpisaniu „pogoda”", en: "weather when you type “pogoda”" },
+      { service: "GitHub", pl: "tylko sprawdzenie, czy jest nowa wersja", en: "only to check for a new version" },
     ],
     privacy: {
       pl: "Pozostałe 12 wtyczek działa bez internetu. Wyszukiwarki otwierają się w Twojej przeglądarce.",
-      en: "The other 12 plugins work offline. Web searches open in your own browser.",
+      en: "The other 12 plugins work without the internet. Web searches open in your own browser.",
     },
     en: {
       tagline: "A quick-action bar like Spotlight or Raycast. One shortcut, then type a command.",
@@ -184,10 +190,12 @@ const PROJECTS = [
     platforms: ["mac-arm", "mac-intel", "win"],
     universal: true,
     note: "Na macOS wymaga wersji 14 Sonoma lub nowszej i do skanowania poprosi o zgodę na nagrywanie ekranu.",
-    net: [],
+    net: [
+      { service: "GitHub", pl: "tylko sprawdzenie, czy jest nowa wersja", en: "only to check for a new version" },
+    ],
     privacy: {
-      pl: "Działa w pełni offline. Zrzut ekranu do skanowania zostaje w pamięci i nigdzie nie jest zapisywany.",
-      en: "Works fully offline. The screen capture used for scanning stays in memory and is never saved.",
+      pl: "Kody tworzy i odczytuje bez internetu. Zrzut ekranu do skanowania zostaje w pamięci i nigdzie nie jest zapisywany.",
+      en: "Creates and reads codes without the internet. The screen capture used for scanning stays in memory and is never saved.",
     },
     en: {
       tagline: "QR codes on a shortcut: a copied link instantly becomes a code, and a second shortcut scans a code on your screen.",
@@ -214,8 +222,10 @@ const PROJECTS = [
     hotkey: { mac: "⌃⌘V", win: "Ctrl + Alt + V" },
     platforms: ["mac-arm", "mac-intel", "win"],
     wide: true,
-    net: [],
-    privacy: { pl: "Działa offline. Historia zostaje na Twoim komputerze.", en: "Works offline. Your history stays on your computer." },
+    net: [
+      { service: "GitHub", pl: "tylko sprawdzenie, czy jest nowa wersja", en: "only to check for a new version" },
+    ],
+    privacy: { pl: "Działa bez internetu. Historia zostaje na Twoim komputerze.", en: "Works without the internet. Your history stays on your computer." },
     en: {
       tagline: "A clipboard manager with history. Remembers the text and images you copy.",
       features: [
@@ -243,6 +253,7 @@ const PROJECTS = [
     net: [
       { service: "MyMemory", pl: "tłumaczenie zaznaczonego tekstu", en: "translating the selected text" },
       { service: "Wiktionary", pl: "definicje pojedynczych słów", en: "definitions of single words" },
+      { service: "GitHub", pl: "tylko sprawdzenie, czy jest nowa wersja", en: "only to check for a new version" },
     ],
     privacy: {
       pl: "Wysyła tylko tekst, który sam zaznaczysz i przetłumaczysz skrótem.",
@@ -274,6 +285,7 @@ const PROJECTS = [
     net: [
       { service: "Librus", pl: "logowanie i plan lekcji", en: "signing in and the timetable" },
       { service: "Discord", pl: "powiadomienia przez Twój webhook", en: "notifications via your webhook" },
+      { service: "GitHub", pl: "tylko sprawdzenie, czy jest nowa wersja", en: "only to check for a new version" },
     ],
     privacy: {
       pl: "Hasło trzyma w pęku kluczy systemu. Nie jest aplikacją firmy Librus.",
@@ -302,8 +314,10 @@ const PROJECTS = [
     tech: ["Python", "customtkinter", "watchdog"],
     platforms: ["mac-arm", "mac-intel", "win"],
     note: "Zwykłe okno: wybierasz folder, oglądasz podgląd i klikasz „Posprzątaj”. Dla zaawansowanych jest też wersja do terminala.",
-    net: [],
-    privacy: { pl: "Działa w pełni offline.", en: "Works fully offline." },
+    net: [
+      { service: "GitHub", pl: "tylko sprawdzenie, czy jest nowa wersja", en: "only to check for a new version" },
+    ],
+    privacy: { pl: "Działa bez internetu. Twoje dane zostają na komputerze.", en: "Works without the internet. Your data stays on your computer." },
     en: {
       tagline: "Tidies your Downloads folder: sorts files by type and removes old installers.",
       features: [

@@ -87,7 +87,7 @@ const I18N_EN = {
   "faq.q3": "Which computers do they run on?",
   "faq.a3": "Macs with Apple chips (M1 and newer) and Intel, plus Windows 10 and 11. On a Mac, MacFriend and FastQR need macOS 14 Sonoma or newer. The site detects your system and offers the right file.",
   "faq.q4": "How do I update an app?",
-  "faq.a4": "Download it again from this site and replace the old version. The “Download” button always gives you the latest release straight from GitHub.",
+  "faq.a4": "The app tells you when a new version is out and gives you a “Download” button. You can also download it again from this site and replace the old version. The “Download” button always gives you the latest release straight from GitHub.",
   "faq.q5": "My antivirus flags UsefulBar or Tłumacz. Why?",
   "faq.a5": "Both apps listen for a keyboard shortcut system-wide – otherwise you couldn't call them from any app. Some antiviruses are suspicious of unsigned programs that do that. The code is public, so anyone can check what they do.",
   "faq.q6": "Is Zastępstwa an official Librus app?",
