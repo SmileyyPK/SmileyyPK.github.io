@@ -23,6 +23,31 @@ const SOCIALS = [
    net       – z czym aplikacja łączy się przez internet (sekcja Prywatność); [] = offline */
 const PROJECTS = [
   {
+    repo: "Pejzaz",
+    name: "Pejzaż",
+    file: "Pejzaz",
+    icon: "assets/icons/pejzaz.svg",
+    tagline: "Utwór muzyczny jako plakat do druku: tempo, tonacja i energia zamienione w krajobraz.",
+    features: [
+      "Góry z pasm częstotliwości, słońce w najgłośniejszym momencie",
+      "Kolory z tonacji, nastrój z tempa i energii",
+      "PNG i PDF w 300 dpi (A4–50×70 cm) albo wektorowe SVG",
+    ],
+    tech: ["Python", "numpy", "PySide6"],
+    platforms: ["mac-arm", "mac-intel", "win"],
+    featured: true,
+    net: [],
+    privacy: { pl: "Działa offline. Utwór jest analizowany tylko na Twoim komputerze.", en: "Works offline. The song is analysed only on your computer." },
+    en: {
+      tagline: "A song as a printable poster: tempo, key and energy turned into a landscape.",
+      features: [
+        "Mountains from frequency bands, the sun at the loudest moment",
+        "Colours from the key, mood from tempo and energy",
+        "PNG and PDF at 300 dpi (A4–50×70 cm) or vector SVG",
+      ],
+    },
+  },
+  {
     repo: "Kodopolis",
     name: "Kodopolis",
     file: "Kodopolis",
@@ -35,7 +60,7 @@ const PROJECTS = [
     ],
     tech: ["Python", "Three.js", "dulwich"],
     platforms: ["mac-arm", "mac-intel", "win"],
-    featured: true,
+    wide: true,
     note: "Pobiera publiczne repozytoria z GitHuba i liczy wszystko na Twoim komputerze.",
     net: [
       { service: "GitHub", pl: "lista publicznych repozytoriów i ich kod", en: "the list of public repositories and their code" },
@@ -159,6 +184,7 @@ const PROJECTS = [
     tech: ["Python", "customtkinter", "SQLite"],
     hotkey: { mac: "⌃⌘V", win: "Ctrl + Alt + V" },
     platforms: ["mac-arm", "mac-intel", "win"],
+    wide: true,
     net: [],
     privacy: { pl: "Działa offline. Historia zostaje na Twoim komputerze.", en: "Works offline. Your history stays on your computer." },
     en: {
