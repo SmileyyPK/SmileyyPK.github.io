@@ -23,6 +23,36 @@ const SOCIALS = [
    net       – z czym aplikacja łączy się przez internet (sekcja Prywatność); [] = offline */
 const PROJECTS = [
   {
+    repo: "Downloadly",
+    name: "Downloadly",
+    file: "Downloadly",
+    icon: "assets/icons/downloadly.svg",
+    tagline: "Filmy i muzyka z YouTube jako MP3, MP4, OGG albo WAV. Wklejasz link, wybierasz format i gotowe.",
+    features: [
+      "Podgląd filmu, wybór jakości (do 320 kb/s albo 1080p i wyżej)",
+      "Kolejka, całe playlisty, okładka i tagi w plikach",
+      "ffmpeg w środku – niczego nie trzeba doinstalowywać",
+    ],
+    tech: ["Python", "yt-dlp", "ffmpeg"],
+    platforms: ["mac-arm", "mac-intel", "win"],
+    featured: true,
+    net: [
+      { service: "YouTube", pl: "informacje o filmie, miniatura i sam plik", en: "video details, thumbnail and the file itself" },
+    ],
+    privacy: {
+      pl: "Bez logowania i statystyk. Konwersja odbywa się na Twoim komputerze.",
+      en: "No sign-in, no analytics. Conversion happens on your computer.",
+    },
+    en: {
+      tagline: "Videos and music from YouTube as MP3, MP4, OGG or WAV. Paste a link, pick a format, done.",
+      features: [
+        "Video preview, choice of quality (up to 320 kb/s or 1080p and above)",
+        "Queue, whole playlists, cover art and tags in the files",
+        "ffmpeg built in – nothing else to install",
+      ],
+    },
+  },
+  {
     repo: "SeeTheMusic",
     name: "See The Music",
     file: "SeeTheMusic",
@@ -35,7 +65,6 @@ const PROJECTS = [
     ],
     tech: ["Python", "numpy", "PySide6"],
     platforms: ["mac-arm", "mac-intel", "win"],
-    featured: true,
     net: [],
     privacy: { pl: "Działa offline. Utwór jest analizowany tylko na Twoim komputerze.", en: "Works offline. The song is analysed only on your computer." },
     en: {
@@ -272,7 +301,6 @@ const PROJECTS = [
     ],
     tech: ["Python", "customtkinter", "watchdog"],
     platforms: ["mac-arm", "mac-intel", "win"],
-    wide: true,
     note: "Zwykłe okno: wybierasz folder, oglądasz podgląd i klikasz „Posprzątaj”. Dla zaawansowanych jest też wersja do terminala.",
     net: [],
     privacy: { pl: "Działa w pełni offline.", en: "Works fully offline." },
