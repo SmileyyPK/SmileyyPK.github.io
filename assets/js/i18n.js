@@ -98,7 +98,7 @@ const I18N_EN = {
   "faq.a8": "In the <b>Issues</b> tab of that app's GitHub repository. Every card in the <a href=\"#projekty\">Projects</a> section links to its code.",
 
   "contact.title": "Contact",
-  "contact.lead": "Got an idea for an app or something's broken? Open an issue on GitHub.",
+  "contact.lead": "Got an idea for an app or something's broken? Open an issue on GitHub or message me on Discord.",
 
   "footer.built": "HTML · CSS · JS · hosted on GitHub Pages",
   "footer.top": "Back to top ↑",
@@ -108,6 +108,8 @@ const I18N_EN = {
 /* Teksty wstawiane przez skrypty. {nazwa} to miejsce na wartość. */
 const STR = {
   pl: {
+    "social.copy": "Kliknij, aby skopiować nick",
+    "social.copied": "Skopiowano ✓",
     "doc.title": "Smileyy – aplikacje na macOS i Windows",
     "doc.desc": "Portfolio Smileyy: małe aplikacje na macOS i Windows do pobrania za darmo – Downloadly, See The Music, Kodopolis, UsefulBar, MacFriend, FastQR, Schowek, Tłumacz, Zastępstwa i Sprzątacz. Kod na GitHubie.",
     "brand.aria": "Smileyy – początek strony",
@@ -153,6 +155,8 @@ const STR = {
     "privacy.siteNote": "Bez ciasteczek i analityki. Zapamiętuje tylko wybrany system i język – w Twojej przeglądarce.",
   },
   en: {
+    "social.copy": "Click to copy the username",
+    "social.copied": "Copied ✓",
     "doc.title": "Smileyy – apps for macOS and Windows",
     "doc.desc": "Smileyy's portfolio: small macOS and Windows apps, free to download – Downloadly, See The Music, Kodopolis, UsefulBar, MacFriend, FastQR, Schowek, Tłumacz, Zastępstwa and Sprzątacz. Code on GitHub.",
     "brand.aria": "Smileyy – back to top",

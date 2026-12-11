@@ -356,12 +356,21 @@
   /* ------------------------------------------------------------ sociale */
   function renderSocials() {
     // GitHub jest już wyżej jako duży link – tu pokazujemy pozostałe sociale.
-    const list = SOCIALS.filter((s) => s.url && s.icon !== "github");
-    $("#socials").innerHTML = list.map((s) => `
-      <li><a href="${esc(s.url)}" target="_blank" rel="noopener me">
+    const list = SOCIALS.filter((s) => (s.url || s.copy) && s.icon !== "github");
+    const inner = (s) => `
         <svg class="i" aria-hidden="true"><use href="#i-${esc(s.icon || "arrow-up-right")}"/></svg>
-        ${esc(s.label)} <small>${esc(s.handle || "")}</small>
-      </a></li>`).join("");
+        ${esc(s.label)} <small>${esc(s.handle || "")}</small>`;
+    $("#socials").innerHTML = list.map((s) => s.url
+      ? `<li><a href="${esc(s.url)}" target="_blank" rel="noopener me">${inner(s)}
+      </a></li>`
+      : `<li><button type="button" class="social-copy" data-copy="${esc(s.handle)}" title="${esc(t("social.copy"))}">${inner(s)}
+      </button></li>`).join("");
+    document.querySelectorAll("#socials .social-copy").forEach((b) => b.addEventListener("click", async () => {
+      const small = b.querySelector("small");
+      try { await navigator.clipboard.writeText(b.dataset.copy); small.textContent = t("social.copied"); }
+      catch { small.textContent = b.dataset.copy; }
+      setTimeout(() => { small.textContent = b.dataset.copy; }, 1600);
+    }));
   }
 
   /* ------------------------------------------------------------ efekty */

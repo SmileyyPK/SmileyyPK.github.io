@@ -6,13 +6,15 @@
 const GITHUB_USER = "SmileyyPK";
 
 /* Sociale. Odkomentuj i uzupełnij, a pojawią się w sekcji Kontakt.
+   Bez url, z copy: true – kliknięcie kopiuje handle (np. nick na Discordzie).
    icon: github | instagram | tiktok | youtube | discord | x | linkedin | mail */
 const SOCIALS = [
   { label: "GitHub", handle: "@SmileyyPK", url: "https://github.com/SmileyyPK", icon: "github" },
   // { label: "Instagram", handle: "@twoj_nick", url: "https://instagram.com/twoj_nick", icon: "instagram" },
   // { label: "TikTok", handle: "@twoj_nick", url: "https://www.tiktok.com/@twoj_nick", icon: "tiktok" },
   // { label: "YouTube", handle: "@twoj_kanal", url: "https://youtube.com/@twoj_kanal", icon: "youtube" },
-  // { label: "Discord", handle: "twoj_nick", url: "https://discord.com/users/ID", icon: "discord" },
+  // Discord bez linku: kliknięcie kopiuje nick do schowka.
+  { label: "Discord", handle: "smileyy_ong", copy: true, icon: "discord" },
 ];
 
 /* Projekty.
