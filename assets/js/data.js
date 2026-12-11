@@ -27,6 +27,7 @@ const HUB = {
   hues: {
     Downloadly: "#ff2a3d", SeeTheMusic: "#a855f7", Kodopolis: "#22d3ee", MacFriend: "#fb923c", UsefulBar: "#3b82f6",
     FastQR: "#22c55e", Schowek: "#facc15", Tlumacz: "#ec4899", Zastepstwa: "#818cf8", Sprzatacz: "#2dd4bf",
+    WhatsRunning: "#84cc16",
   },
   keys: {
     Downloadly: ["⌘V", "Ctrl+V", "Wklej link do filmu", "Paste a video link"],
@@ -39,9 +40,10 @@ const HUB = {
     Tlumacz: ["⌃⌘T", "Ctrl+Alt+T", "Przetłumacz zaznaczony tekst", "Translate the selection"],
     Zastepstwa: null,
     Sprzatacz: ["⌘Z", "Ctrl+Z", "Cofnij ostatnie sprzątanie", "Undo the last cleanup"],
+    WhatsRunning: ["⌘1", "Ctrl+1", "Co teraz obciąża komputer", "What loads the computer right now"],
   },
   sizes: { Downloadly: 85, SeeTheMusic: 39, Kodopolis: 20, MacFriend: 2, UsefulBar: 42, FastQR: 2, Schowek: 19,
-           Tlumacz: 21, Zastepstwa: 20, Sprzatacz: 17 },
+           Tlumacz: 21, Zastepstwa: 20, Sprzatacz: 17, WhatsRunning: 31 },
 };
 
 /* Projekty.
@@ -362,6 +364,36 @@ const PROJECTS = [
         "Several folders at once and a background mode that keeps things tidy as you go",
       ],
       note: "A regular window: pick your folders, check the preview and click “Posprzątaj”. Power users can also run it from the terminal.",
+    },
+  },
+  {
+    repo: "WhatsRunning",
+    name: "WhatsRunning",
+    file: "WhatsRunning",
+    icon: "assets/icons/whatsrunning.svg",
+    tagline: "Monitor aktywności, który pamięta: CPU, GPU, pamięć, dyski i sieć na żywo, historia każdej aplikacji, nagłe skoki, alerty i oś czasu z 24 godzin.",
+    features: [
+      "CPU z każdym rdzeniem, GPU i pamięć GPU, RAM, dyski i sieć na żywo; tabela wszystkich procesów albo aplikacji",
+      "Wykrywa aplikacje, które nagle zużywają dużo więcej niż zwykle, i alerty typu „90% CPU przez 30 s”",
+      "Oś czasu: co obciążało komputer w ostatniej godzinie, dobie albo tygodniu; eksport do CSV i JSON",
+      "Pokazuje programy uruchamiane z systemem i zauważa nowe",
+    ],
+    tech: ["Python", "PySide6", "psutil", "SQLite", "IOKit", "WinAPI"],
+    platforms: ["mac-arm", "mac-intel", "win"],
+    note: "Po zamknięciu okna dalej obserwuje z paska menu (Mac) albo zasobnika (Windows) i zapisuje historię.",
+    net: [
+      { service: "GitHub", pl: "tylko sprawdzenie, czy jest nowa wersja", en: "only to check for a new version" },
+    ],
+    privacy: { pl: "Działa bez internetu. Historia zostaje w pliku na Twoim komputerze.", en: "Works without the internet. History stays in a file on your computer." },
+    en: {
+      tagline: "An activity monitor that remembers: live CPU, GPU, memory, disks and network, every app's history, sudden spikes, alerts and a 24-hour timeline.",
+      features: [
+        "Live CPU with every core, GPU and GPU memory, RAM, disks and network; a table of every process or app",
+        "Spots apps that suddenly use far more than usual, and alerts like “90% CPU for 30 s”",
+        "Timeline: what loaded the computer in the last hour, day or week; export to CSV and JSON",
+        "Lists programs that start with the computer and notices new ones",
+      ],
+      note: "When the window is closed it keeps watching from the menu bar (Mac) or tray (Windows) and records history.",
     },
   },
 ];

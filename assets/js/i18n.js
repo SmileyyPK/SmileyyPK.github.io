@@ -27,7 +27,7 @@ const I18N_EN = {
   "stats.code": "Code",
 
   "hub.lead": "All my apps in one. Install them as modules with one click, without hunting for files on GitHub, then open, update and configure them from a single window.",
-  "hub.badge": "One app, ten tools",
+  "hub.badge": "One app, eleven tools",
   "hub.badgeSub": "macOS · Windows · free",
   "hub.p1": "One-click install",
   "hub.p1t": "The hub picks the right file for your system, checks its SHA-256 checksum and installs the module in seconds.",
