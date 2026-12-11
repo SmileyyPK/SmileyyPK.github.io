@@ -215,7 +215,7 @@ const PROJECTS = [
     },
   },
   {
-    repo: "schowek",
+    repo: "Schowek",
     name: "Schowek",
     file: "Schowek",
     icon: "assets/icons/schowek.svg",
@@ -243,7 +243,7 @@ const PROJECTS = [
     },
   },
   {
-    repo: "tlumacz",
+    repo: "Tlumacz",
     name: "Tłumacz",
     file: "Tlumacz",
     icon: "assets/icons/tlumacz.svg",
@@ -277,7 +277,7 @@ const PROJECTS = [
     },
   },
   {
-    repo: "zastepstwa",
+    repo: "Zastepstwa",
     name: "Zastępstwa",
     file: "Zastepstwa",
     icon: "assets/icons/zastepstwa.svg",
@@ -308,7 +308,7 @@ const PROJECTS = [
     },
   },
   {
-    repo: "sprzatacz",
+    repo: "Sprzatacz",
     name: "Sprzątacz",
     file: "Sprzatacz",
     icon: "assets/icons/sprzatacz.svg",
