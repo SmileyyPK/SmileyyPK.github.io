@@ -506,6 +506,7 @@ kbd { background: var(--panel-2); border: 1px solid var(--line-2); border-bottom
 .hw-box { border-radius: 14px; padding: 12px 14px; }
 .hw-box h5 { margin: 0 0 8px; font-size: 14px; }
 .hw-box ol { margin: 0; padding-left: 18px; color: #d4d4d8; font-size: 12px; line-height: 1.5; display: grid; gap: 6px; }
+.hw-box code { font-family: var(--mono); font-size: 11px; padding: 1px 5px; border-radius: 5px; background: rgba(255, 255, 255, 0.08); color: var(--text); white-space: nowrap; }
 .hw-box ol li::marker { color: var(--red); font-family: var(--mono); }
 .hw-box dl { margin: 0; display: grid; }
 .hw-box dl div { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 12px; }

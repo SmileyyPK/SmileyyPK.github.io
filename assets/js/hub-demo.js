@@ -25,6 +25,8 @@
   const progress = {};
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  // opisy z data.js mają znaczniki <code>: zostawiamy tylko je, resztę escapujemy
+  const rich = (s) => esc(s).replace(/&lt;(\/?)code&gt;/g, "<$1code>");
   const T = {
     pl: {
       library: "Biblioteka", discover: "Odkrywaj", updates: "Aktualizacje",
@@ -115,7 +117,7 @@
         <div class="hw-keycard"><span class="mono">${esc(t("shortcut"))}</span>${keyBlock}</div>
       </div>
       <div class="hw-cols">
-        <div class="hw-box"><h5>${esc(t("can"))}</h5><ol>${pt(p, "features").map((f) => `<li>${esc(f)}</li>`).join("")}</ol></div>
+        <div class="hw-box"><h5>${esc(t("can"))}</h5><ol>${pt(p, "features").map((f) => `<li>${rich(f)}</li>`).join("")}</ol></div>
         <div class="hw-box"><h5>${esc(t("req"))}</h5><dl>
           <div><dt>${esc(t("systems"))}</dt><dd>macOS · Windows</dd></div>
           <div><dt>${esc(t("size"))}</dt><dd>${esc(HUB.sizes[p.repo] || "–")} MB</dd></div>
