@@ -28,12 +28,13 @@
       <span>smileyy<span class="red">.</span></span>
     </a>
     <nav class="nav-links" data-i18n-attr="aria-label:nav.aria" aria-label="Główna nawigacja">
-      <a href="#projekty"><span class="mono">01</span> <span data-i18n="nav.projects">Projekty</span></a>
-      <a href="#demo"><span class="mono">02</span> <span data-i18n="nav.demo">Demo</span></a>
-      <a href="#instalacja"><span class="mono">03</span> <span data-i18n="nav.install">Instalacja</span></a>
-      <a href="#prywatnosc"><span class="mono">04</span> <span data-i18n="nav.privacy">Prywatność</span></a>
-      <a href="#o-mnie"><span class="mono">05</span> <span data-i18n="nav.about">O mnie</span></a>
-      <a href="#faq"><span class="mono">06</span> <span data-i18n="nav.faq">FAQ</span></a>
+      <a href="#hub"><span class="mono">01</span> <span data-i18n="nav.hub">HUB</span></a>
+      <a href="#projekty"><span class="mono">02</span> <span data-i18n="nav.projects">Projekty</span></a>
+      <a href="#demo"><span class="mono">03</span> <span data-i18n="nav.demo">Demo</span></a>
+      <a href="#instalacja"><span class="mono">04</span> <span data-i18n="nav.install">Instalacja</span></a>
+      <a href="#prywatnosc"><span class="mono">05</span> <span data-i18n="nav.privacy">Prywatność</span></a>
+      <a href="#o-mnie"><span class="mono">06</span> <span data-i18n="nav.about">O mnie</span></a>
+      <a href="#faq"><span class="mono">07</span> <span data-i18n="nav.faq">FAQ</span></a>
     </nav>
     <div class="nav-right">
       <div class="lang" role="group" aria-label="Język / Language">
@@ -108,11 +109,86 @@
       </div>
     </div>
 
-    <!-- ============================== 01 PROJEKTY ============================== -->
-    <section class="section" id="projekty" aria-labelledby="projekty-title">
+    <!-- ============================== 01 HUB ============================== -->
+    <section class="section hub-section" id="hub" aria-labelledby="hub-title">
       <div class="wrap">
         <header class="section-head">
           <span class="section-num mono">01</span>
+          <div>
+            <h2 id="hub-title">SmileyyHub<span class="red">.</span></h2>
+            <p class="section-lead" data-i18n="hub.lead">
+              Wszystkie moje aplikacje w jednej. Instalujesz je jako moduły jednym kliknięciem, bez szukania plików
+              na GitHubie, a potem otwierasz, aktualizujesz i ustawiasz z jednego okna.
+            </p>
+          </div>
+        </header>
+
+        <div class="hub">
+          <div class="hub-copy">
+            <div class="hub-badge">
+              <img src="assets/icons/smileyyhub.svg" alt="" width="64" height="64">
+              <div>
+                <b data-i18n="hub.badge">Jedna aplikacja, dziesięć narzędzi</b>
+                <span class="mono" data-i18n="hub.badgeSub">macOS · Windows · za darmo</span>
+              </div>
+            </div>
+            <ul class="hub-points">
+              <li style="--hue:#ff2a3d">
+                <svg class="i" aria-hidden="true"><use href="#i-download"/></svg>
+                <div><b data-i18n="hub.p1">Instalacja jednym kliknięciem</b>
+                <span data-i18n="hub.p1t">Hub sam wybiera plik dla Twojego systemu, sprawdza jego sumę SHA-256 i instaluje moduł w kilka sekund.</span></div>
+              </li>
+              <li style="--hue:#a855f7">
+                <svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>
+                <div><b data-i18n="hub.p2">Wszystko w jednym oknie</b>
+                <span data-i18n="hub.p2t">Biblioteka pokazuje, co masz i co właśnie działa. Otwierasz, zatrzymujesz i odinstalowujesz bez szukania po dysku.</span></div>
+              </li>
+              <li style="--hue:#22d3ee">
+                <svg class="i" aria-hidden="true"><use href="#i-keyboard"/></svg>
+                <div><b data-i18n="hub.p3">Strona każdej aplikacji</b>
+                <span data-i18n="hub.p3t">Na samej górze skrót klawiszowy, a niżej zrzuty ekranu, instrukcja z README i wymagania systemowe.</span></div>
+              </li>
+              <li style="--hue:#22c55e">
+                <svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg>
+                <div><b data-i18n="hub.p4">Aktualizacje i ustawienia w jednym miejscu</b>
+                <span data-i18n="hub.p4t">Nowe wersje modułów instalują się same, gdy moduł jest zamknięty. Ustawienia każdej aplikacji otworzysz prosto z huba.</span></div>
+              </li>
+            </ul>
+            <div class="hub-dl" id="hub-dl"></div>
+            <p class="hub-note mono" id="hub-note"></p>
+          </div>
+
+          <div class="hub-stage">
+            <div class="hw" id="hub-demo" data-i18n-attr="aria-label:hub.demoAria" aria-label="Demo SmileyyHub" role="group">
+              <div class="hw-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono" data-i18n="hub.demoTag">demo · kliknij nazwę modułu</span></div>
+              <div class="hw-body">
+                <aside class="hw-side">
+                  <div class="hw-brand"><img src="assets/icons/smileyyhub.svg" alt="" width="30" height="30"> SmileyyHub</div>
+                  <nav class="hw-nav">
+                    <button type="button" data-view="library" aria-pressed="true"><span data-i18n="hub.demoLibrary">Biblioteka</span></button>
+                    <button type="button" data-view="discover" aria-pressed="false"><span data-i18n="hub.demoDiscover">Odkrywaj</span></button>
+                  </nav>
+                </aside>
+                <div class="hw-main">
+                  <div class="hw-listview">
+                    <div class="hw-head"><b class="hw-title"></b><small class="hw-sub"></small></div>
+                    <ul class="hw-list"></ul>
+                  </div>
+                  <div class="hw-detail"></div>
+                </div>
+              </div>
+              <div class="hw-toast" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 02 PROJEKTY ============================== -->
+    <section class="section" id="projekty" aria-labelledby="projekty-title">
+      <div class="wrap">
+        <header class="section-head">
+          <span class="section-num mono">02</span>
           <div>
             <h2 id="projekty-title"><span data-i18n="projects.title">Projekty</span><span class="red">.</span></h2>
             <p class="section-lead" data-i18n="projects.lead">Wszystkie za darmo. Wybierz system, a przyciski od razu pobiorą właściwy plik.</p>
@@ -149,7 +225,7 @@
     <section class="section section-alt demo-section" id="demo" aria-labelledby="demo-title">
       <div class="wrap">
         <header class="section-head">
-          <span class="section-num mono">02</span>
+          <span class="section-num mono">03</span>
           <div>
             <h2 id="demo-title"><span data-i18n="demo.title">Wypróbuj UsefulBar</span><span class="red">.</span></h2>
             <p class="section-lead" data-i18n="demo.lead">
@@ -216,7 +292,7 @@
     <section class="section" id="instalacja" aria-labelledby="instalacja-title">
       <div class="wrap">
         <header class="section-head">
-          <span class="section-num mono">03</span>
+          <span class="section-num mono">04</span>
           <div>
             <h2 id="instalacja-title"><span data-i18n="install.title">Jak zainstalować</span><span class="red">.</span></h2>
             <p class="section-lead" data-i18n="install.lead">
@@ -267,7 +343,7 @@
     <section class="section section-alt" id="prywatnosc" aria-labelledby="prywatnosc-title">
       <div class="wrap">
         <header class="section-head">
-          <span class="section-num mono">04</span>
+          <span class="section-num mono">05</span>
           <div>
             <h2 id="prywatnosc-title"><span data-i18n="privacy.title">Prywatność</span><span class="red">.</span></h2>
             <p class="section-lead" data-i18n="privacy.lead">
@@ -304,7 +380,7 @@
     <section class="section" id="o-mnie" aria-labelledby="o-mnie-title">
       <div class="wrap">
         <header class="section-head">
-          <span class="section-num mono">05</span>
+          <span class="section-num mono">06</span>
           <div>
             <h2 id="o-mnie-title"><span data-i18n="about.title">O mnie</span><span class="red">.</span></h2>
           </div>
@@ -362,7 +438,7 @@
     <section class="section section-alt" id="faq" aria-labelledby="faq-title">
       <div class="wrap">
         <header class="section-head">
-          <span class="section-num mono">06</span>
+          <span class="section-num mono">07</span>
           <div>
             <h2 id="faq-title"><span data-i18n="faq.title">Pytania</span><span class="red">.</span></h2>
             <p class="section-lead" data-i18n="faq.lead">Najczęstsze pytania o pobieranie, bezpieczeństwo i aktualizacje.</p>
@@ -414,7 +490,7 @@
     <section class="section contact" id="kontakt" aria-labelledby="kontakt-title">
       <div class="wrap">
         <header class="section-head">
-          <span class="section-num mono">07</span>
+          <span class="section-num mono">08</span>
           <div>
             <h2 id="kontakt-title"><span data-i18n="contact.title">Kontakt</span><span class="red">.</span></h2>
             <p class="section-lead" data-i18n="contact.lead">Masz pomysł na aplikację albo coś nie działa? Napisz issue na GitHubie albo na Discordzie.</p>
@@ -461,12 +537,16 @@
     <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M19.3 5.3A16.6 16.6 0 0 0 15.2 4l-.5 1a15.4 15.4 0 0 0-5.4 0l-.5-1a16.6 16.6 0 0 0-4.1 1.3C2.1 9.2 1.4 13 1.8 16.8a16.7 16.7 0 0 0 5 2.5l1.1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 10.8 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 0 0 5-2.5c.5-4.4-.7-8.2-2.9-11.5ZM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></symbol>
     <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm7 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4V9.5Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="17.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   </svg>
 
   <script src="assets/js/data.js"></script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/demo.js"></script>
+  <script src="assets/js/hub-demo.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

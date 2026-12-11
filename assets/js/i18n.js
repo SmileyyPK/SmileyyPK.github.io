@@ -8,6 +8,7 @@
 const I18N_EN = {
   "skip": "Skip to projects",
 
+  "nav.hub": "HUB",
   "nav.projects": "Projects",
   "nav.demo": "Demo",
   "nav.install": "Install",
@@ -24,6 +25,21 @@ const I18N_EN = {
   "stats.systems": "Systems",
   "stats.langs": "Languages",
   "stats.code": "Code",
+
+  "hub.lead": "All my apps in one. Install them as modules with one click, without hunting for files on GitHub, then open, update and configure them from a single window.",
+  "hub.badge": "One app, ten tools",
+  "hub.badgeSub": "macOS · Windows · free",
+  "hub.p1": "One-click install",
+  "hub.p1t": "The hub picks the right file for your system, checks its SHA-256 checksum and installs the module in seconds.",
+  "hub.p2": "Everything in one window",
+  "hub.p2t": "The library shows what you have and what is running right now. Open, stop and uninstall without digging through folders.",
+  "hub.p3": "A page for every app",
+  "hub.p3t": "The keyboard shortcut right at the top, then screenshots, the how-to from its README and the system requirements.",
+  "hub.p4": "Updates and settings in one place",
+  "hub.p4t": "New module versions install by themselves while the module is closed. Every app's settings open straight from the hub.",
+  "hub.demoTag": "demo · click a module name",
+  "hub.demoLibrary": "Library",
+  "hub.demoDiscover": "Discover",
 
   "projects.title": "Projects",
   "projects.lead": "All free. Pick your system and the buttons download the right file straight away.",
@@ -123,6 +139,10 @@ const STR = {
     "privacy.tableAria": "Z czym łączą się aplikacje",
     "demo.inputAria": "Polecenie dla UsefulBar",
     "demo.listAria": "Wyniki",
+    "hub.demoAria": "Demo SmileyyHub",
+    "hub.download": "Pobierz SmileyyHub",
+    "hub.version": "{v} · wydano {date} · moduły pobierasz już w aplikacji",
+    "hub.soonNote": "Pierwsza wersja jest w drodze. Zajrzyj tu za chwilę.",
 
     "card.new": "Nowość",
     "card.tech": "Technologie",
@@ -168,6 +188,10 @@ const STR = {
     "about.stepsAria": "How an app is born",
     "about.stackAria": "What I build with",
     "privacy.tableAria": "What the apps connect to",
+    "hub.demoAria": "SmileyyHub demo",
+    "hub.download": "Download SmileyyHub",
+    "hub.version": "{v} · released {date} · modules download inside the app",
+    "hub.soonNote": "The first version is on its way. Check back shortly.",
     "demo.inputAria": "Command for UsefulBar",
     "demo.listAria": "Results",
 

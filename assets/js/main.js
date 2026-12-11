@@ -76,6 +76,8 @@
     renderPrivacy();
     showDetected();
     if (window.UBDemo) window.UBDemo.setLang(lang);
+    if (window.HubDemo) window.HubDemo.setLang(lang);
+    renderHub();
   }
 
   /* ------------------------------------------------------------ wykrywanie systemu */
@@ -247,6 +249,33 @@
     $$(".install-card").forEach((c) => c.classList.toggle("current", currentOS.startsWith(c.dataset.for)));
   }
 
+  /* ------------------------------------------------------------ HUB: pobieranie SmileyyHub */
+  let releasesLoaded = false;
+
+  function renderHub() {
+    const box = $("#hub-dl");
+    if (!box || typeof HUB === "undefined") return;
+    const rel = releases[HUB.repo];
+    const plat = PLATFORMS[currentOS];
+    const soon = releasesLoaded && !rel;
+    const asset = rel && findAsset(HUB, currentOS);
+    const label = `${plat.label} · ${plat.sub}`;
+    const main = soon
+      ? `<span class="btn-dl disabled" aria-disabled="true"><span>${esc(t("dl.soon"))}<small>${esc(t("dl.soonSub", { os: label }))}</small></span></span>`
+      : `<a class="btn-dl" href="${downloadUrl(HUB, currentOS)}" aria-label="${esc(t("dl.aria", { name: "SmileyyHub", label }))}">
+          <svg class="i" aria-hidden="true"><use href="#i-download"/></svg>
+          <span>${esc(t("hub.download"))}<small>${esc(label)} · .${assetName(HUB, currentOS).split(".").pop()}${asset ? " · " + mb(asset.size) : ""}</small></span></a>`;
+    const others = soon ? "" : HUB.platforms.filter((o) => o !== currentOS)
+      .map((o) => `<a href="${downloadUrl(HUB, o)}" rel="nofollow">${esc(PLATFORMS[o].short)}</a>`).join("");
+    box.innerHTML = main + (others ? `<span class="hub-other mono">${esc(t("dl.other"))} ${others}</span>` : "");
+    const note = $("#hub-note");
+    if (note) {
+      note.textContent = rel ? t("hub.version", { v: rel.tag_name, date: fmtDate(rel.published_at) })
+        : soon ? t("hub.soonNote") : "";
+    }
+    if (window.HubDemo) window.HubDemo.setOS(currentOS);
+  }
+
   function setOS(os, { fromDetect = false } = {}) {
     currentOS = os;
     if (fromDetect) detectedShown = true;
@@ -256,6 +285,7 @@
     if (currentFilter !== "all" && (currentFilter === "mac") !== isMac(os)) setFilter("all", { syncOS: false });
     showDetected();
     updateCards();
+    renderHub();
     if (window.UBDemo) window.UBDemo.setOS(os);
   }
 
@@ -309,17 +339,19 @@
 
   /* ------------------------------------------------------------ GitHub Releases */
   async function loadReleases() {
-    const CACHE_KEY = "releases-v1";
+    const CACHE_KEY = "releases-v2"; // v2: z SmileyyHub
     try {
       const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
       if (cached && Date.now() - cached.t < 10 * 60 * 1000) {
         Object.assign(releases, cached.data);
+        releasesLoaded = true;
         updateCards();
+        renderHub();
         return;
       }
     } catch (_) { /* brak sessionStorage */ }
 
-    await Promise.all(PROJECTS.map(async (p) => {
+    await Promise.all([...PROJECTS, HUB].map(async (p) => {
       try {
         const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${p.repo}/releases/latest`, {
           headers: { Accept: "application/vnd.github+json" },
@@ -334,7 +366,9 @@
       } catch (_) { /* offline albo limit API – przyciski i tak działają */ }
     }));
     try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), data: releases })); } catch (_) { /* nic */ }
+    releasesLoaded = true;
     updateCards();
+    renderHub();
   }
 
   /* ------------------------------------------------------------ hero: ikony */

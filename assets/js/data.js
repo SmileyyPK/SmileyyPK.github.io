@@ -17,6 +17,33 @@ const SOCIALS = [
   { label: "Discord", handle: "smileyy_ong", copy: true, icon: "discord" },
 ];
 
+/* SmileyyHub – biblioteka wszystkich aplikacji (osobna sekcja HUB nad projektami).
+   keys: główny skrót każdego modułu w demo (mac, win, opis pl, opis en); null = obsługa z menu. */
+const HUB = {
+  repo: "SmileyyHub",
+  file: "SmileyyHub",
+  icon: "assets/icons/smileyyhub.svg",
+  platforms: ["mac-arm", "mac-intel", "win"],
+  hues: {
+    Downloadly: "#ff2a3d", SeeTheMusic: "#a855f7", Kodopolis: "#22d3ee", MacFriend: "#fb923c", UsefulBar: "#3b82f6",
+    FastQR: "#22c55e", Schowek: "#facc15", Tlumacz: "#ec4899", Zastepstwa: "#818cf8", Sprzatacz: "#2dd4bf",
+  },
+  keys: {
+    Downloadly: ["⌘V", "Ctrl+V", "Wklej link do filmu", "Paste a video link"],
+    SeeTheMusic: ["⌘O", "Ctrl+O", "Wybierz utwór", "Choose a track"],
+    Kodopolis: null,
+    MacFriend: ["2× klik", "2× klik", "Radosne podskoki smoczka", "Happy dragon hops", "Double-click"],
+    UsefulBar: ["⌥Space", "Alt+Space", "Pokaż pasek poleceń", "Show the command bar"],
+    FastQR: ["⌃⌥Q", "Ctrl+Alt+Q", "Schowek zamienia się w kod QR", "Clipboard becomes a QR code"],
+    Schowek: ["⌃⌘V", "Ctrl+Alt+V", "Historia schowka", "Clipboard history"],
+    Tlumacz: ["⌃⌘T", "Ctrl+Alt+T", "Przetłumacz zaznaczony tekst", "Translate the selection"],
+    Zastepstwa: null,
+    Sprzatacz: ["⌘Z", "Ctrl+Z", "Cofnij ostatnie sprzątanie", "Undo the last cleanup"],
+  },
+  sizes: { Downloadly: 85, SeeTheMusic: 39, Kodopolis: 20, MacFriend: 2, UsefulBar: 34, FastQR: 2, Schowek: 18,
+           Tlumacz: 19, Zastepstwa: 19, Sprzatacz: 16 },
+};
+
 /* Projekty.
    file      – początek nazwy pliku w Releases, np. "UsefulBar" -> UsefulBar-Windows.exe
    platforms – mac-arm (Apple Silicon), mac-intel, win
