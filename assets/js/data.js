@@ -40,8 +40,8 @@ const HUB = {
     Zastepstwa: null,
     Sprzatacz: ["⌘Z", "Ctrl+Z", "Cofnij ostatnie sprzątanie", "Undo the last cleanup"],
   },
-  sizes: { Downloadly: 85, SeeTheMusic: 39, Kodopolis: 20, MacFriend: 2, UsefulBar: 34, FastQR: 2, Schowek: 18,
-           Tlumacz: 19, Zastepstwa: 19, Sprzatacz: 16 },
+  sizes: { Downloadly: 85, SeeTheMusic: 39, Kodopolis: 20, MacFriend: 2, UsefulBar: 42, FastQR: 2, Schowek: 19,
+           Tlumacz: 21, Zastepstwa: 20, Sprzatacz: 17 },
 };
 
 /* Projekty.
