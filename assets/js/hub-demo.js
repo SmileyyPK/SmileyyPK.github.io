@@ -20,8 +20,8 @@
   let view = "library";
   let open = null;
   let toastTimer = 0;
-  const installed = new Set(["UsefulBar", "schowek", "FastQR"]);
-  const running = new Set(["schowek"]);
+  const installed = new Set(["UsefulBar", "Schowek", "FastQR"]);
+  const running = new Set(["Schowek"]);
   const progress = {};
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
