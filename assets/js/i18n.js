@@ -86,6 +86,8 @@ const I18N_EN = {
   "faq.a2": "The apps don't have a paid Apple or Microsoft signature, so your system doesn't “know” them. You only need to confirm once – the <a href=\"#instalacja\">Install</a> section walks you through it.",
   "faq.q3": "Which computers do they run on?",
   "faq.a3": "Macs with Apple chips (M1 and newer) and Intel, plus Windows 10 and 11. On a Mac, MacFriend and FastQR need macOS 14 Sonoma or newer. The site detects your system and offers the right file.",
+  "faq.q9": "What language are the apps in?",
+  "faq.a9": "English by default. You can switch any app to Polish in its settings, and it remembers your choice.",
   "faq.q4": "How do I update an app?",
   "faq.a4": "The app tells you when a new version is out and gives you a “Download” button. You can also download it again from this site and replace the old version. The “Download” button always gives you the latest release straight from GitHub.",
   "faq.q5": "My antivirus flags UsefulBar or Tłumacz. Why?",
