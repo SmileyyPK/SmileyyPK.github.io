@@ -34,7 +34,7 @@ const I18N_EN = {
   "demo.lead": "The bar works right here in your browser. Type a command or click an example – exchange rates, weather and translations are live from NBP, Open-Meteo and MyMemory.",
   "demo.hotkeyLabel": "In the app you open it with",
   "demo.try": "Try:",
-  "demo.note": "12 of the 16 plugins work in the demo. Opening apps, clipboard history, notes and system commands are desktop-only. Commands are in Polish, just like in the app.",
+  "demo.note": "12 of the 16 plugins work in the demo. Opening apps, clipboard history, notes and system commands are desktop-only. The demo understands Polish commands; the app itself also accepts English ones.",
   "demo.download": "Download UsefulBar",
   "demo.keys": "<kbd>↑</kbd><kbd>↓</kbd> select · <kbd>↵</kbd> run · <kbd>Tab</kbd> complete",
 
