@@ -27,7 +27,7 @@ const HUB = {
   hues: {
     Downloadly: "#ff2a3d", SeeTheMusic: "#a855f7", Kodopolis: "#22d3ee", MacFriend: "#fb923c", UsefulBar: "#3b82f6",
     FastQR: "#22c55e", Schowek: "#facc15", Tlumacz: "#ec4899", Zastepstwa: "#818cf8", Sprzatacz: "#2dd4bf",
-    WhatsRunning: "#84cc16",
+    WhatsRunning: "#84cc16", NetLens: "#0ea5e9",
   },
   keys: {
     Downloadly: ["⌘V", "Ctrl+V", "Wklej link do filmu", "Paste a video link"],
@@ -41,9 +41,10 @@ const HUB = {
     Zastepstwa: null,
     Sprzatacz: ["⌘Z", "Ctrl+Z", "Cofnij ostatnie sprzątanie", "Undo the last cleanup"],
     WhatsRunning: ["⌘1", "Ctrl+1", "Co teraz obciąża komputer", "What loads the computer right now"],
+    NetLens: ["⌘R", "Ctrl+R", "Skanuj sieć w poszukiwaniu urządzeń", "Scan the network for devices"],
   },
   sizes: { Downloadly: 85, SeeTheMusic: 39, Kodopolis: 20, MacFriend: 2, UsefulBar: 42, FastQR: 2, Schowek: 19,
-           Tlumacz: 21, Zastepstwa: 20, Sprzatacz: 17, WhatsRunning: 31 },
+           Tlumacz: 21, Zastepstwa: 20, Sprzatacz: 17, WhatsRunning: 31, NetLens: 35 },
 };
 
 /* Projekty.
@@ -394,6 +395,40 @@ const PROJECTS = [
         "Lists programs that start with the computer and notices new ones",
       ],
       note: "When the window is closed it keeps watching from the menu bar (Mac) or tray (Windows) and records history.",
+    },
+  },
+  {
+    repo: "NetLens",
+    name: "NetLens",
+    file: "NetLens",
+    icon: "assets/icons/netlens.svg",
+    tagline: "Analizator sieci, który pamięta, kiedy internet padł i kto był wtedy w sieci. Więcej niż zwykły speedtest.",
+    features: [
+      "Wszystkie urządzenia w sieci z IP, MAC, producentem, nazwą i rodzajem; powiadomienie o nowym urządzeniu",
+      "Mapa sieci, opóźnienie i utrata pakietów do routera i internetu na żywo, wykrywanie awarii",
+      "Test prędkości z opóźnieniem pod obciążeniem i oceną bufferbloat, test serwerów DNS, traceroute",
+      "Oś czasu sieci: kiedy były problemy i które urządzenia wtedy działały; eksport do CSV",
+    ],
+    tech: ["Python", "PySide6", "Scapy", "sockets", "SQLite"],
+    platforms: ["mac-arm", "mac-intel", "win"],
+    note: "Bez uprawnień administratora. Po zamknięciu okna dalej obserwuje z paska menu (Mac) albo zasobnika (Windows).",
+    net: [
+      { service: "Twoja sieć lokalna", pl: "router i urządzenia: ping, ARP, Bonjour, UPnP, NetBIOS", en: "router and devices: ping, ARP, Bonjour, UPnP, NetBIOS", en_service: "Your local network" },
+      { service: "1.1.1.1 i 8.8.8.8", pl: "małe pingi do pomiaru opóźnienia internetu", en: "small pings to measure the internet delay", en_service: "1.1.1.1 and 8.8.8.8" },
+      { service: "Cloudflare", pl: "test prędkości (speed.cloudflare.com)", en: "speed test (speed.cloudflare.com)" },
+      { service: "Serwery DNS", pl: "test DNS: publiczne resolvery i Twój router", en: "DNS test: public resolvers and your router", en_service: "DNS servers" },
+      { service: "GitHub", pl: "tylko sprawdzenie, czy jest nowa wersja", en: "only to check for a new version" },
+    ],
+    privacy: { pl: "Historia zostaje w pliku na Twoim komputerze. Bez konta i statystyk; NetLens tylko mierzy.", en: "History stays in a file on your computer. No account, no analytics; NetLens only measures." },
+    en: {
+      tagline: "A network analyzer that remembers when your internet failed and who was online at the time. More than a regular speed test.",
+      features: [
+        "Every device on your network with IP, MAC, maker, name and kind; a notification for new devices",
+        "Network map, live delay and packet loss to the router and the internet, outage detection",
+        "Speed test with delay under load and a bufferbloat grade, DNS server test, traceroute",
+        "Network Timeline: when problems happened and which devices were online; CSV export",
+      ],
+      note: "No administrator rights needed. With the window closed it keeps watching from the menu bar (Mac) or tray (Windows).",
     },
   },
 ];

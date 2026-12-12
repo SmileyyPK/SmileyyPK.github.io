@@ -326,7 +326,7 @@
     ]);
     const apps = PROJECTS.map((p) => row([
       cell(`<img src="${esc(p.icon)}" alt="" width="36" height="36" loading="lazy"><span>${esc(p.name)}</span>`, "pv-app", "rowheader"),
-      cell(p.net.length ? p.net.map((n) => chip(n.service, n[lang] || n.pl)).join("") : `<span class="pv-offline">● ${esc(t("privacy.offline"))}</span>`, "pv-net"),
+      cell(p.net.length ? p.net.map((n) => chip((lang === "en" && n.en_service) || n.service, n[lang] || n.pl)).join("") : `<span class="pv-offline">● ${esc(t("privacy.offline"))}</span>`, "pv-net"),
       cell(esc((p.privacy && (p.privacy[lang] || p.privacy.pl)) || ""), "pv-note"),
     ]));
     const site = row([
