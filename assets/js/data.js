@@ -391,7 +391,7 @@ const PROJECTS = [
         "An “Undo” button reverses the last cleanup in one click",
         "Several folders at once and a background mode that keeps things tidy as you go",
       ],
-      note: "A regular window: pick your folders, check the preview and click “Posprzątaj”. Power users can also run it from the terminal.",
+      note: "A regular window: pick your folders, check the preview and click “Clean up”. Power users can also run it from the terminal.",
     },
   },
   {
