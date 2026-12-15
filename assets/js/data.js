@@ -26,27 +26,27 @@ const HUB = {
   platforms: ["mac-arm", "mac-intel", "win"],
   hues: {
     PocketDeck: "#ff2a3d",
-    Downloadly: "#ff2a3d", SeeTheMusic: "#a855f7", Kodopolis: "#22d3ee", MacFriend: "#fb923c", UsefulBar: "#3b82f6",
-    FastQR: "#22c55e", Schowek: "#facc15", Tlumacz: "#ec4899", Zastepstwa: "#818cf8", Sprzatacz: "#2dd4bf",
+    Downloadly: "#ff2a3d", SeeTheMusic: "#a855f7", Repopolis: "#22d3ee", MacFriend: "#fb923c", UsefulBar: "#3b82f6",
+    FastQR: "#22c55e", Clipzy: "#facc15", TranslateIT: "#ec4899", ClassPing: "#818cf8", SweepIT: "#2dd4bf",
     WhatsRunning: "#84cc16", NetLens: "#0ea5e9",
   },
   keys: {
     PocketDeck: null,
     Downloadly: ["⌘V", "Ctrl+V", "Wklej link do filmu", "Paste a video link"],
     SeeTheMusic: ["⌘O", "Ctrl+O", "Wybierz utwór", "Choose a track"],
-    Kodopolis: null,
+    Repopolis: null,
     MacFriend: ["2× klik", "2× klik", "Radosne podskoki smoczka", "Happy dragon hops", "Double-click"],
     UsefulBar: ["⌥Space", "Alt+Space", "Pokaż pasek poleceń", "Show the command bar"],
     FastQR: ["⌃⌥Q", "Ctrl+Alt+Q", "Schowek zamienia się w kod QR", "Clipboard becomes a QR code"],
-    Schowek: ["⌃⌘V", "Ctrl+Alt+V", "Historia schowka", "Clipboard history"],
-    Tlumacz: ["⌃⌘T", "Ctrl+Alt+T", "Przetłumacz zaznaczony tekst", "Translate the selection"],
-    Zastepstwa: null,
-    Sprzatacz: ["⌘Z", "Ctrl+Z", "Cofnij ostatnie sprzątanie", "Undo the last cleanup"],
+    Clipzy: ["⌃⌘V", "Ctrl+Alt+V", "Historia schowka", "Clipboard history"],
+    TranslateIT: ["⌃⌘T", "Ctrl+Alt+T", "Przetłumacz zaznaczony tekst", "Translate the selection"],
+    ClassPing: null,
+    SweepIT: ["⌘Z", "Ctrl+Z", "Cofnij ostatnie sprzątanie", "Undo the last cleanup"],
     WhatsRunning: ["⌘1", "Ctrl+1", "Co teraz obciąża komputer", "What loads the computer right now"],
     NetLens: ["⌘R", "Ctrl+R", "Skanuj sieć w poszukiwaniu urządzeń", "Scan the network for devices"],
   },
-  sizes: { Downloadly: 85, SeeTheMusic: 39, Kodopolis: 20, MacFriend: 2, UsefulBar: 42, FastQR: 2, Schowek: 19,
-           Tlumacz: 21, Zastepstwa: 20, Sprzatacz: 17, WhatsRunning: 31, NetLens: 35 },
+  sizes: { Downloadly: 85, SeeTheMusic: 39, Repopolis: 20, MacFriend: 2, UsefulBar: 42, FastQR: 2, Clipzy: 19,
+           TranslateIT: 21, ClassPing: 20, SweepIT: 17, WhatsRunning: 31, NetLens: 35 },
 };
 
 /* Projekty.
@@ -139,9 +139,9 @@ const PROJECTS = [
     },
   },
   {
-    repo: "Kodopolis",
-    name: "Kodopolis",
-    file: "Kodopolis",
+    repo: "Repopolis",
+    name: "Repopolis",
+    file: "Repopolis",
     icon: "assets/icons/kodopolis.svg",
     tagline: "Kod z GitHuba jako miasto 3D na tapecie. Pliki to budynki, wysokość to linie, kolor to liczba zmian.",
     features: [
@@ -175,7 +175,7 @@ const PROJECTS = [
     name: "MacFriend",
     file: "MacFriend",
     icon: "assets/icons/macfriend.svg",
-    tagline: "Pikselowy smoczek Iskra mieszka nad Dockiem albo paskiem zadań, opowiada ciekawostki i przypomina o przerwach.",
+    tagline: "Pikselowy smoczek Spark mieszka nad Dockiem albo paskiem zadań, opowiada ciekawostki i przypomina o przerwach.",
     features: [
       "Pixel art z klatkowymi animacjami",
       "Przypomina o wodzie i przerwie od ekranu",
@@ -191,7 +191,7 @@ const PROJECTS = [
     ],
     privacy: { pl: "Działa bez internetu. Twoje dane zostają na komputerze.", en: "Works without the internet. Your data stays on your computer." },
     en: {
-      tagline: "Iskra, a pixel-art dragon, lives above your Dock or taskbar, tells fun facts and reminds you to take breaks.",
+      tagline: "Spark, a pixel-art dragon, lives above your Dock or taskbar, tells fun facts and reminds you to take breaks.",
       features: [
         "Pixel art with frame-by-frame animations",
         "Reminds you to drink water and take screen breaks",
@@ -272,9 +272,9 @@ const PROJECTS = [
     },
   },
   {
-    repo: "Schowek",
-    name: "Schowek",
-    file: "Schowek",
+    repo: "Clipzy",
+    name: "Clipzy",
+    file: "Clipzy",
     icon: "assets/icons/schowek.svg",
     tagline: "Menedżer schowka z historią. Pamięta tekst i obrazki, które skopiujesz.",
     features: [
@@ -300,9 +300,9 @@ const PROJECTS = [
     },
   },
   {
-    repo: "Tlumacz",
-    name: "Tłumacz",
-    file: "Tlumacz",
+    repo: "TranslateIT",
+    name: "TranslateIT",
+    file: "TranslateIT",
     icon: "assets/icons/tlumacz.svg",
     tagline: "Zaznacz tekst w dowolnym programie, wciśnij skrót i masz tłumaczenie przy kursorze.",
     features: [
@@ -334,9 +334,9 @@ const PROJECTS = [
     },
   },
   {
-    repo: "Zastepstwa",
-    name: "Zastępstwa",
-    file: "Zastepstwa",
+    repo: "ClassPing",
+    name: "ClassPing",
+    file: "ClassPing",
     icon: "assets/icons/zastepstwa.svg",
     tagline: "Zastępstwa i odwołane lekcje z Librusa prosto na Twojego Discorda.",
     features: [
@@ -365,9 +365,9 @@ const PROJECTS = [
     },
   },
   {
-    repo: "Sprzatacz",
-    name: "Sprzątacz",
-    file: "Sprzatacz",
+    repo: "SweepIT",
+    name: "SweepIT",
+    file: "SweepIT",
     icon: "assets/icons/sprzatacz.svg",
     tagline: "Porządek w Pobranych i na Pulpicie: sortuje pliki według typu i Twoich reguł, a całe sprzątanie cofniesz jednym kliknięciem.",
     features: [
