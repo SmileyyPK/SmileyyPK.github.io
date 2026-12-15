@@ -25,11 +25,13 @@ const HUB = {
   icon: "assets/icons/smileyyhub.svg",
   platforms: ["mac-arm", "mac-intel", "win"],
   hues: {
+    PocketDeck: "#ff2a3d",
     Downloadly: "#ff2a3d", SeeTheMusic: "#a855f7", Kodopolis: "#22d3ee", MacFriend: "#fb923c", UsefulBar: "#3b82f6",
     FastQR: "#22c55e", Schowek: "#facc15", Tlumacz: "#ec4899", Zastepstwa: "#818cf8", Sprzatacz: "#2dd4bf",
     WhatsRunning: "#84cc16", NetLens: "#0ea5e9",
   },
   keys: {
+    PocketDeck: null,
     Downloadly: ["⌘V", "Ctrl+V", "Wklej link do filmu", "Paste a video link"],
     SeeTheMusic: ["⌘O", "Ctrl+O", "Wybierz utwór", "Choose a track"],
     Kodopolis: null,
@@ -54,6 +56,31 @@ const HUB = {
    demo      – true, gdy na stronie jest działające demo (przycisk „Wypróbuj”)
    net       – z czym aplikacja łączy się przez internet (sekcja Prywatność); [] = offline */
 const PROJECTS = [
+  {
+    repo: "PocketDeck", name: "PocketDeck", file: "PocketDeck", icon: "assets/icons/pocketdeck.svg",
+    tagline: "Zamień telefon w panel sterowania prezentacją i multimediami.",
+    features: [
+      "Parowanie kodem QR i zatwierdzenie telefonu na komputerze",
+      "Sterowanie pokazem w Keynote na Macu i PowerPoint na Windowsie",
+      "Stoper, głośność i odtwarzanie muzyki",
+      "Edytor kafelków z własnymi kolorami, ikonami i profilami",
+    ],
+    tech: ["Python", "JavaScript", "HTML", "CSS"],
+    platforms: ["mac-arm", "mac-intel", "win"],
+    note: "Telefon i komputer muszą być w tej samej zaufanej sieci prywatnej.",
+    net: [{ service: "Sieć lokalna", en_service: "Local network", pl: "sterowanie przez HTTP", en: "controls over HTTP" }],
+    privacy: { pl: "Bez konta. Łącze HTTP nie jest szyfrowane.", en: "No account. HTTP traffic is unencrypted." },
+    en: {
+      tagline: "Turn your phone into a control panel for slides and media.",
+      features: [
+        "QR pairing with desktop approval",
+        "Keynote on Mac and PowerPoint on Windows",
+        "Stopwatch, volume and playback controls",
+        "Custom tile colors, icons and profiles",
+      ],
+      note: "Keep both devices on the same trusted private network.",
+    },
+  },
   {
     repo: "Downloadly",
     name: "Downloadly",
