@@ -63,12 +63,13 @@ const PROJECTS = [
     features: [
       "Parowanie kodem QR i osobne uprawnienia dla maksymalnie 16 urządzeń",
       "Sterowanie Keynote na Macu i PowerPointem na Windowsie",
+      "Pad z układem Xbox lub PlayStation, dwoma drążkami i obsługą wielodotyku",
       "Makra, widżety systemowe, stoper i Pomodoro",
       "Edytor na telefonie i komputerze, profile dopasowane do aplikacji",
     ],
     tech: ["Python", "JavaScript", "HTML", "CSS"],
     platforms: ["mac-arm", "mac-intel", "win"],
-    note: "Wersja 2.0 RC1. Używaj zaufanej sieci prywatnej. Makra, gładzik i zapamiętywanie urządzeń wymagają HTTPS.",
+    note: "Wersja 2.0 RC2. Używaj zaufanej sieci prywatnej. Pad, makra, gładzik i zapamiętywanie urządzeń wymagają HTTPS. Wirtualny pad na Windows wymaga ViGEmBus. Na Macu HID jest eksperymentalny. Oba systemy obsługują DSU i klawiaturę.",
     net: [
       { service: "Sieć lokalna", en_service: "Local network", pl: "sterowanie przez HTTP lub HTTPS", en: "controls over HTTP or HTTPS" },
       { service: "Spotify, OBS, Home Assistant", pl: "opcjonalne integracje", en: "optional integrations" },
@@ -79,10 +80,11 @@ const PROJECTS = [
       features: [
         "QR pairing and separate permissions for up to 16 devices",
         "Keynote on Mac and PowerPoint on Windows",
+        "Xbox or PlayStation layout with two sticks and multi-touch controls",
         "Macros, system widgets, stopwatch and Pomodoro",
         "Edit on your phone or computer and switch profiles by active app",
       ],
-      note: "Version 2.0 RC1. Use a trusted private network. Macros, touchpad and remembered devices require HTTPS.",
+      note: "Version 2.0 RC2. Use a trusted private network. Gamepad, macros, touchpad and remembered devices require HTTPS. Virtual controllers on Windows require ViGEmBus. Mac HID is experimental. Both systems support DSU and keyboard output.",
     },
   },
   {
