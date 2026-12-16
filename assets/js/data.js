@@ -468,7 +468,7 @@ const PROJECTS = [
     features: [
       "Dołączanie kodem QR, bez instalowania aplikacji na telefonie (Android i iPhone)",
       "Lobby z awatarami rysowanymi palcem, od 2 do 8 graczy, automatyczny powrót po zablokowaniu telefonu",
-      "Pięć gier: Reflex Rush (refleks), Ballpark (zgadywanie liczb), Who Said It? (kto co napisał), PanicRoom (kooperacja) i Sketch Relay (rysowanie)",
+      "Dziewięć gier, m.in. Retrollion (najrzadsze odpowiedzi), Junk Auction (licytacja z blefem), Zoom Out (zdjęcia) i PanicRoom (kooperacja); maraton wszystkich gier i do 16 graczy",
       "Wyniki rundy, podium i wyniki całego wieczoru; uczciwy pomiar czasu na telefonie",
     ],
     tech: ["Python", "WebSocket", "JavaScript", "HTML", "CSS"],
@@ -481,7 +481,7 @@ const PROJECTS = [
       features: [
         "Join with a QR code, no app to install on the phone (Android and iPhone)",
         "Lobby with finger-drawn avatars, 2 to 8 players, automatic rejoin after a phone locks",
-        "Five games: Reflex Rush (reflexes), Ballpark (number guesses), Who Said It? (who wrote what), PanicRoom (co-op) and Sketch Relay (drawing)",
+        "Nine games, including Retrollion (rarest answers), Junk Auction (bluff bidding), Zoom Out (photos) and PanicRoom (co-op); a marathon of every game and up to 16 players",
         "Round results, podium and tonight's totals; fair timing measured on each phone",
       ],
       note: "Phones and the computer must be on the same Wi-Fi. No internet needed.",
