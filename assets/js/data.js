@@ -465,7 +465,7 @@ const PROJECTS = [
     features: [
       "Dołączanie kodem QR, bez instalowania aplikacji na telefonie (Android i iPhone)",
       "Lobby z awatarami rysowanymi palcem, od 2 do 8 graczy, automatyczny powrót po zablokowaniu telefonu",
-      "Reflex Rush: refleks, pułapki, zatrzymanie zegara na 7,00 s i klikanie na czas",
+      "Trzy gry: Reflex Rush (refleks), Ballpark (zgadywanie liczb z zakładami) i Who Said It? (kto co napisał)",
       "Wyniki rundy, podium i wyniki całego wieczoru; uczciwy pomiar czasu na telefonie",
     ],
     tech: ["Python", "WebSocket", "JavaScript", "HTML", "CSS"],
@@ -478,7 +478,7 @@ const PROJECTS = [
       features: [
         "Join with a QR code, no app to install on the phone (Android and iPhone)",
         "Lobby with finger-drawn avatars, 2 to 8 players, automatic rejoin after a phone locks",
-        "Reflex Rush: reaction, decoys, stop the clock at 7.00 s and a button-mash race",
+        "Three games: Reflex Rush (reflexes), Ballpark (number guesses with bets) and Who Said It? (who wrote what)",
         "Round results, podium and tonight's totals; fair timing measured on each phone",
       ],
       note: "Phones and the computer must be on the same Wi-Fi. No internet needed.",
