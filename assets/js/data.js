@@ -28,7 +28,7 @@ const HUB = {
     PocketDeck: "#ff2a3d",
     Downloadly: "#ff2a3d", SeeTheMusic: "#a855f7", Repopolis: "#22d3ee", MacFriend: "#fb923c", UsefulBar: "#3b82f6",
     FastQR: "#22c55e", Clipzy: "#facc15", TranslateIT: "#ec4899", ClassPing: "#818cf8", SweepIT: "#2dd4bf",
-    WhatsRunning: "#84cc16", NetLens: "#0ea5e9",
+    WhatsRunning: "#84cc16", NetLens: "#0ea5e9", RetroHubby: "#ff2a3d",
   },
   keys: {
     PocketDeck: null,
@@ -44,9 +44,10 @@ const HUB = {
     SweepIT: ["⌘Z", "Ctrl+Z", "Cofnij ostatnie sprzątanie", "Undo the last cleanup"],
     WhatsRunning: ["⌘1", "Ctrl+1", "Co teraz obciąża komputer", "What loads the computer right now"],
     NetLens: ["⌘R", "Ctrl+R", "Skanuj sieć w poszukiwaniu urządzeń", "Scan the network for devices"],
+    RetroHubby: null,
   },
   sizes: { Downloadly: 85, SeeTheMusic: 39, Repopolis: 20, MacFriend: 2, UsefulBar: 42, FastQR: 2, Clipzy: 19,
-           TranslateIT: 21, ClassPing: 20, SweepIT: 17, WhatsRunning: 31, NetLens: 35 },
+           TranslateIT: 21, ClassPing: 20, SweepIT: 17, WhatsRunning: 31, NetLens: 35, RetroHubby: 10 },
 };
 
 /* Projekty.
@@ -456,6 +457,31 @@ const PROJECTS = [
         "Network Timeline: when problems happened and which devices were online; CSV export",
       ],
       note: "No administrator rights needed. With the window closed it keeps watching from the menu bar (Mac) or tray (Windows).",
+    },
+  },
+  {
+    repo: "RetroHubby", name: "RetroHubby", file: "RetroHubby", icon: "assets/icons/retrohubby.svg",
+    tagline: "Gry imprezowe na dużym ekranie, a telefony są kontrolerami. Znajomi skanują kod QR i grają w przeglądarce.",
+    features: [
+      "Dołączanie kodem QR, bez instalowania aplikacji na telefonie (Android i iPhone)",
+      "Lobby z awatarami rysowanymi palcem, od 2 do 8 graczy, automatyczny powrót po zablokowaniu telefonu",
+      "Reflex Rush: refleks, pułapki, zatrzymanie zegara na 7,00 s i klikanie na czas",
+      "Wyniki rundy, podium i wyniki całego wieczoru; uczciwy pomiar czasu na telefonie",
+    ],
+    tech: ["Python", "WebSocket", "JavaScript", "HTML", "CSS"],
+    platforms: ["mac-arm", "mac-intel", "win"],
+    note: "Telefony i komputer muszą być w tej samej sieci Wi-Fi. Internet niepotrzebny.",
+    net: [{ service: "Sieć lokalna", en_service: "Local network", pl: "telefony łączą się z komputerem przez Wi-Fi", en: "phones connect to the computer over Wi-Fi" }],
+    privacy: { pl: "Bez konta i statystyk. Nicki i awatary znikają po zamknięciu aplikacji.", en: "No account, no analytics. Nicknames and avatars disappear when the app closes." },
+    en: {
+      tagline: "Party games on the big screen with phones as the controllers. Friends scan a QR code and play in the browser.",
+      features: [
+        "Join with a QR code, no app to install on the phone (Android and iPhone)",
+        "Lobby with finger-drawn avatars, 2 to 8 players, automatic rejoin after a phone locks",
+        "Reflex Rush: reaction, decoys, stop the clock at 7.00 s and a button-mash race",
+        "Round results, podium and tonight's totals; fair timing measured on each phone",
+      ],
+      note: "Phones and the computer must be on the same Wi-Fi. No internet needed.",
     },
   },
 ];
