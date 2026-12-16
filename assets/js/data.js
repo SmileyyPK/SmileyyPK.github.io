@@ -46,7 +46,7 @@ const HUB = {
     NetLens: ["⌘R", "Ctrl+R", "Skanuj sieć w poszukiwaniu urządzeń", "Scan the network for devices"],
     RetroHubby: null,
   },
-  sizes: { Downloadly: 85, SeeTheMusic: 39, Repopolis: 20, MacFriend: 2, UsefulBar: 42, FastQR: 2, Clipzy: 19,
+  sizes: { PocketDeck: 23, Downloadly: 85, SeeTheMusic: 39, Repopolis: 20, MacFriend: 2, UsefulBar: 42, FastQR: 2, Clipzy: 19,
            TranslateIT: 21, ClassPing: 20, SweepIT: 17, WhatsRunning: 31, NetLens: 35, RetroHubby: 10 },
 };
 
@@ -59,27 +59,30 @@ const HUB = {
 const PROJECTS = [
   {
     repo: "PocketDeck", name: "PocketDeck", file: "PocketDeck", icon: "assets/icons/pocketdeck.svg",
-    tagline: "Zamień telefon w panel sterowania prezentacją i multimediami.",
+    tagline: "Steruj komputerem z telefonu. Ułóż własny panel do prezentacji, muzyki i pracy.",
     features: [
-      "Parowanie kodem QR i zatwierdzenie telefonu na komputerze",
-      "Sterowanie pokazem w Keynote na Macu i PowerPoint na Windowsie",
-      "Stoper, głośność i odtwarzanie muzyki",
-      "Edytor kafelków z własnymi kolorami, ikonami i profilami",
+      "Parowanie kodem QR i osobne uprawnienia dla maksymalnie 16 urządzeń",
+      "Sterowanie Keynote na Macu i PowerPointem na Windowsie",
+      "Makra, widżety systemowe, stoper i Pomodoro",
+      "Edytor na telefonie i komputerze, profile dopasowane do aplikacji",
     ],
     tech: ["Python", "JavaScript", "HTML", "CSS"],
     platforms: ["mac-arm", "mac-intel", "win"],
-    note: "Telefon i komputer muszą być w tej samej zaufanej sieci prywatnej.",
-    net: [{ service: "Sieć lokalna", en_service: "Local network", pl: "sterowanie przez HTTP", en: "controls over HTTP" }],
-    privacy: { pl: "Bez konta. Łącze HTTP nie jest szyfrowane.", en: "No account. HTTP traffic is unencrypted." },
+    note: "Wersja 2.0 RC1. Używaj zaufanej sieci prywatnej. Makra, gładzik i zapamiętywanie urządzeń wymagają HTTPS.",
+    net: [
+      { service: "Sieć lokalna", en_service: "Local network", pl: "sterowanie przez HTTP lub HTTPS", en: "controls over HTTP or HTTPS" },
+      { service: "Spotify, OBS, Home Assistant", pl: "opcjonalne integracje", en: "optional integrations" },
+    ],
+    privacy: { pl: "Podstawowe funkcje działają bez konta. Bez certyfikatu ruch HTTP jest nieszyfrowany.", en: "Core features need no account. Without a certificate HTTP traffic is unencrypted." },
     en: {
-      tagline: "Turn your phone into a control panel for slides and media.",
+      tagline: "Control your computer from your phone. Build a panel for presentations, music and everyday work.",
       features: [
-        "QR pairing with desktop approval",
+        "QR pairing and separate permissions for up to 16 devices",
         "Keynote on Mac and PowerPoint on Windows",
-        "Stopwatch, volume and playback controls",
-        "Custom tile colors, icons and profiles",
+        "Macros, system widgets, stopwatch and Pomodoro",
+        "Edit on your phone or computer and switch profiles by active app",
       ],
-      note: "Keep both devices on the same trusted private network.",
+      note: "Version 2.0 RC1. Use a trusted private network. Macros, touchpad and remembered devices require HTTPS.",
     },
   },
   {
