@@ -470,23 +470,26 @@ const PROJECTS = [
     features: [
       "Dołączanie kodem QR, bez instalowania aplikacji na telefonie (Android i iPhone)",
       "Lobby z awatarami rysowanymi palcem, od 2 do 8 graczy, automatyczny powrót po zablokowaniu telefonu",
-      "Dziewięć gier, m.in. Retrollion (najrzadsze odpowiedzi), Junk Auction (licytacja z blefem), Zoom Out (zdjęcia) i PanicRoom (kooperacja); maraton wszystkich gier i do 16 graczy",
-      "Wyniki rundy, podium i wyniki całego wieczoru; uczciwy pomiar czasu na telefonie",
+      "Dziewięć gier, m.in. Retrollion (najrzadsze odpowiedzi), Junk Auction (licytacja z blefem), Zoom Out (zdjęcia) i PanicRoom (kooperacja); maraton wybranych gier w dowolnej kolejności i do 16 graczy",
+      "Wyniki rundy, podium, wyróżnienia i wyniki całego wieczoru; nowe pytania przy każdym spotkaniu",
     ],
     tech: ["Python", "WebSocket", "JavaScript", "HTML", "CSS"],
     platforms: ["mac-arm", "mac-intel", "win"],
-    note: "Telefony i komputer muszą być w tej samej sieci Wi-Fi. Internet niepotrzebny.",
-    net: [{ service: "Sieć lokalna", en_service: "Local network", pl: "telefony łączą się z komputerem przez Wi-Fi", en: "phones connect to the computer over Wi-Fi" }],
+    note: "Telefony i komputer muszą być w tej samej sieci Wi-Fi. Do gry internet niepotrzebny.",
+    net: [
+      { service: "Sieć lokalna", en_service: "Local network", pl: "telefony łączą się z komputerem przez Wi-Fi", en: "phones connect to the computer over Wi-Fi" },
+      { service: "GitHub", pl: "tylko sprawdzenie, czy jest nowa wersja", en: "only to check for a new version" },
+    ],
     privacy: { pl: "Bez konta i statystyk. Nicki i awatary znikają po zamknięciu aplikacji.", en: "No account, no analytics. Nicknames and avatars disappear when the app closes." },
     en: {
       tagline: "Party games on the big screen with phones as the controllers. Friends scan a QR code and play in the browser.",
       features: [
         "Join with a QR code, no app to install on the phone (Android and iPhone)",
         "Lobby with finger-drawn avatars, 2 to 8 players, automatic rejoin after a phone locks",
-        "Nine games, including Retrollion (rarest answers), Junk Auction (bluff bidding), Zoom Out (photos) and PanicRoom (co-op); a marathon of every game and up to 16 players",
-        "Round results, podium and tonight's totals; fair timing measured on each phone",
+        "Nine games, including Retrollion (rarest answers), Junk Auction (bluff bidding), Zoom Out (photos) and PanicRoom (co-op); a marathon of the games you pick, in any order, and up to 16 players",
+        "Round results, podium, awards and tonight's totals; new questions every time you meet",
       ],
-      note: "Phones and the computer must be on the same Wi-Fi. No internet needed.",
+      note: "Phones and the computer must be on the same Wi-Fi. No internet needed to play.",
     },
   },
 ];
